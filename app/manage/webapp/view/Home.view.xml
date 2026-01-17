@@ -1,0 +1,23 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="lemongrass.booking.manage.controller.Home">
+    <Page
+        title="Host Management"
+        showNavButton="false">
+        <content>
+            <VBox alignItems="Center" justifyContent="Center" class="sapUiLargeMargin">
+                <core:Icon
+                    src="sap-icon://employee"
+                    size="5rem"
+                    color="#0a6ed1"
+                    class="sapUiMediumMarginBottom" />
+                <Title text="Host Management Portal" level="H1" class="sapUiSmallMarginBottom" />
+                <Text text="Please navigate to your host management page using your host ID." class="sapUiSmallMarginBottom" />
+                <Text text="Example: /manage/your-host-id" />
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
+

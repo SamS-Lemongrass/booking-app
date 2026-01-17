@@ -1,0 +1,158 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="lemongrass.booking.manage.controller.EventBookingDetail">
+    <Page
+        id="bookingDetailPage"
+        title="Booking Details"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        busy="{/loading}">
+        
+        <content>
+            <!-- Booking Header -->
+            <ObjectHeader
+                title="{/booking/attendee/name}"
+                intro="{/booking/date} · {/booking/startTime} - {/booking/endTime}"
+                icon="sap-icon://person-placeholder"
+                class="sapUiSmallMargin">
+                <statuses>
+                    <ObjectStatus
+                        text="{/booking/status}"
+                        state="{= ${/booking/status} === 'CONFIRMED' ? 'Success' : 'Error' }" />
+                </statuses>
+                <attributes>
+                    <ObjectAttribute 
+                        title="Company" 
+                        text="{/booking/attendee/company}"
+                        visible="{= !!${/booking/attendee/company}}" />
+                    <ObjectAttribute 
+                        title="Phone" 
+                        text="{/booking/attendee/phone}"
+                        visible="{= !!${/booking/attendee/phone}}"
+                        active="true"
+                        press="onPhonePress" />
+                    <ObjectAttribute 
+                        title="Email" 
+                        text="{/booking/attendee/email}"
+                        active="true"
+                        press="onEmailPress" />
+                    <ObjectAttribute 
+                        title="Interests" 
+                        text="{= ${/booking/attendee/areasOfInterest} ? ${/booking/attendee/areasOfInterest}.join(', ') : '-' }" />
+                </attributes>
+            </ObjectHeader>
+
+            <!-- Quick Actions -->
+            <HBox class="sapUiSmallMargin" wrap="Wrap">
+                <Button
+                    icon="sap-icon://call"
+                    text="Call"
+                    press="onPhonePress"
+                    visible="{= !!${/booking/attendee/phone}}"
+                    class="sapUiTinyMarginEnd" />
+                <Button
+                    icon="sap-icon://email"
+                    text="Email"
+                    press="onEmailPress"
+                    class="sapUiTinyMarginEnd" />
+                <Button
+                    icon="sap-icon://decline"
+                    text="Cancel Booking"
+                    type="Reject"
+                    press="onCancelBooking"
+                    visible="{= ${/booking/status} === 'CONFIRMED'}" />
+            </HBox>
+
+            <!-- Notes Section -->
+            <Panel headerText="Notes" class="sapUiSmallMargin">
+                <VBox>
+                    <TextArea
+                        id="notesArea"
+                        value="{/booking/freeformNotes}"
+                        placeholder="Add notes about this booking..."
+                        rows="4"
+                        width="100%"
+                        growing="true"
+                        growingMaxLines="10"
+                        liveChange="onNotesChange" />
+                    <HBox justifyContent="End" class="sapUiTinyMarginTop">
+                        <Button
+                            text="Save Notes"
+                            type="Emphasized"
+                            press="onSaveNotes"
+                            enabled="{/notesChanged}" />
+                    </HBox>
+                </VBox>
+            </Panel>
+
+            <!-- Actions To Take -->
+            <Panel headerText="Actions To Take" class="sapUiSmallMargin">
+                <!-- Add new action -->
+                <HBox class="sapUiSmallMargin" alignItems="End" wrap="Wrap">
+                    <VBox class="sapUiTinyMarginEnd" width="50%">
+                        <Label text="Action" />
+                        <Input
+                            id="newActionInput"
+                            value="{/newAction}"
+                            placeholder="Send proposal, Call back..."
+                            width="100%" />
+                    </VBox>
+                    <VBox class="sapUiTinyMarginEnd">
+                        <Label text="Assigned to" />
+                        <Input
+                            id="newWhoInput"
+                            value="{/newWho}"
+                            placeholder="Name"
+                            width="120px" />
+                    </VBox>
+                    <Button
+                        text="Add"
+                        type="Emphasized"
+                        press="onAddAction"
+                        class="sapUiTinyMarginBottom" />
+                </HBox>
+                
+                <!-- Actions list -->
+                <List
+                    id="actionsList"
+                    items="{/booking/actions}"
+                    noDataText="No actions added yet">
+                    <CustomListItem>
+                        <HBox alignItems="Center" class="sapUiSmallMarginBeginEnd sapUiTinyMarginTopBottom">
+                            <CheckBox
+                                selected="{done}"
+                                select="onToggleAction" />
+                            <VBox class="sapUiSmallMarginBegin" width="100%">
+                                <Text 
+                                    text="{action}" 
+                                    class="{= ${done} ? 'actionDone' : '' }" />
+                                <Text 
+                                    text="{who}" 
+                                    class="sapUiTinyMarginTop actionWho" />
+                            </VBox>
+                            <Button
+                                icon="sap-icon://delete"
+                                type="Transparent"
+                                press="onDeleteAction" />
+                        </HBox>
+                    </CustomListItem>
+                </List>
+            </Panel>
+        </content>
+        
+        <footer>
+            <Bar>
+                <contentRight>
+                    <Button
+                        text="Delete Booking"
+                        type="Reject"
+                        icon="sap-icon://delete"
+                        press="onDeleteBooking" />
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>
+

@@ -1,0 +1,14 @@
+{
+  "ignore": [
+    "data/*",
+    "data/**/*",
+    "*.log",
+    ".git",
+    "node_modules"
+  ],
+  "watch": [
+    "srv/",
+    "app/"
+  ]
+}
+

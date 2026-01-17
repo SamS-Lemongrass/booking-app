@@ -1,0 +1,115 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="lemongrass.booking.manage.controller.Bookings">
+    <Page
+        id="bookingsPage"
+        title="Bookings"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        busy="{/loading}">
+        <headerContent>
+            <Button
+                icon="sap-icon://refresh"
+                tooltip="Refresh"
+                press="onRefresh" />
+        </headerContent>
+        
+        <subHeader>
+            <OverflowToolbar>
+                <DatePicker
+                    id="fromDate"
+                    value="{/filter/fromDate}"
+                    valueFormat="yyyy-MM-dd"
+                    displayFormat="short"
+                    placeholder="From"
+                    change="onFilterChange"
+                    width="110px" />
+                <DatePicker
+                    id="toDate"
+                    value="{/filter/toDate}"
+                    valueFormat="yyyy-MM-dd"
+                    displayFormat="short"
+                    placeholder="To"
+                    change="onFilterChange"
+                    width="110px" />
+                <Select
+                    id="statusFilter"
+                    selectedKey="{/filter/status}"
+                    change="onFilterChange"
+                    width="100px">
+                    <core:Item key="" text="All" />
+                    <core:Item key="CONFIRMED" text="Confirmed" />
+                    <core:Item key="CANCELLED" text="Cancelled" />
+                </Select>
+                <ToolbarSpacer />
+                <Button
+                    icon="sap-icon://clear-filter"
+                    tooltip="Clear Filters"
+                    press="onClearFilters" />
+            </OverflowToolbar>
+        </subHeader>
+        
+        <content>
+            <List
+                id="bookingsList"
+                items="{/bookings}"
+                growing="true"
+                growingThreshold="20"
+                noDataText="No bookings found"
+                mode="None">
+                <items>
+                    <ObjectListItem
+                        title="{attendee/name}"
+                        intro="{date} · {startTime} - {endTime}"
+                        type="Navigation"
+                        press="onBookingPress">
+                        <firstStatus>
+                            <ObjectStatus
+                                text="{status}"
+                                state="{= ${status} === 'CONFIRMED' ? 'Success' : 'Error' }" />
+                        </firstStatus>
+                        <secondStatus>
+                            <ObjectStatus
+                                icon="sap-icon://delete"
+                                state="Error"
+                                active="true"
+                                press="onDeleteBooking" />
+                        </secondStatus>
+                        <attributes>
+                            <ObjectAttribute 
+                                title="Company" 
+                                text="{attendee/company}"
+                                visible="{= !!${attendee/company}}" />
+                            <ObjectAttribute 
+                                title="Phone" 
+                                text="{attendee/phone}"
+                                visible="{= !!${attendee/phone}}" />
+                            <ObjectAttribute 
+                                title="Interests" 
+                                text="{= ${attendee/areasOfInterest} ? ${attendee/areasOfInterest}.join(', ') : '-' }" />
+                        </attributes>
+                    </ObjectListItem>
+                </items>
+            </List>
+        </content>
+        
+        <footer>
+            <Bar>
+                <contentLeft>
+                    <Text text="{= ${/bookings}.length + ' booking(s)'}" class="sapUiTinyMarginBegin" />
+                </contentLeft>
+                <contentRight>
+                    <Button
+                        id="deleteSelectedBtn"
+                        icon="sap-icon://delete"
+                        text="Delete"
+                        type="Reject"
+                        press="onDeleteSelected"
+                        visible="{= ${/selectedBooking} !== null}" />
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

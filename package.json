@@ -1,0 +1,31 @@
+{
+  "name": "booking-app",
+  "version": "1.0.0",
+  "description": "Event booking application with CAP",
+  "repository": "",
+  "license": "ISC",
+  "private": true,
+  "dependencies": {
+    "@sap/cds": "^7",
+    "@sap/cds-dk": "^7",
+    "express": "^4",
+    "uuid": "^9",
+    "nodemailer": "^6",
+    "luxon": "^3"
+  },
+  "devDependencies": {
+    "@sap/ux-specification": "*"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "dev": "cds serve",
+    "bootstrap": "node scripts/bootstrap-host.js"
+  },
+  "cds": {
+    "folders": {
+      "srv": "srv",
+      "app": "app"
+    }
+  }
+}

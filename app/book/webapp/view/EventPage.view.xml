@@ -1,0 +1,162 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="lemongrass.booking.book.controller.EventPage">
+    <Page
+        id="eventPage"
+        showHeader="false"
+        backgroundDesign="Solid"
+        busy="{/loading}">
+        
+        <content>
+            <!-- Blue Hero Header -->
+            <VBox class="bookingHeroBanner" visible="{= !!${/event}}">
+                <Title text="{/event/name}" level="H1" class="heroTitle" />
+                <Text text="{/event/location}" class="heroSubtitle" visible="{= !!${/event/location}}" />
+                <HBox alignItems="Center" class="sapUiSmallMarginTop">
+                    <core:Icon src="sap-icon://calendar" class="heroIcon" />
+                    <Text text="{/event/startDate} — {/event/endDate}" class="heroDateText" />
+                </HBox>
+            </VBox>
+
+            <!-- Black Lemongrass Banner -->
+            <VBox class="lgBanner" alignItems="Center" visible="{= !!${/event}}">
+                <HBox alignItems="Center" justifyContent="Center" wrap="Wrap" class="lgBannerRow">
+                    <HBox alignItems="Center" class="lgBannerItem">
+                        <core:Icon src="sap-icon://ai" class="lgBannerIcon" />
+                        <Text text="Made with AI" class="lgBannerText" />
+                    </HBox>
+                    <Text text="·" class="lgBannerDot" />
+                    <HBox alignItems="Center" class="lgBannerItem">
+                        <core:Icon src="sap-icon://cloud" class="lgBannerIcon" />
+                        <Text text="Hosted on BTP" class="lgBannerText" />
+                    </HBox>
+                    <Text text="·" class="lgBannerDot" />
+                    <HBox alignItems="Center" class="lgBannerItem">
+                        <core:Icon src="sap-icon://building" class="lgBannerIcon" />
+                        <Text text="Architected by" class="lgBannerText" />
+                        <Image src="/book/images/lemongrass-logo.png" height="1.5rem" class="lgBannerLogo" />
+                    </HBox>
+                </HBox>
+            </VBox>
+
+            <!-- Error Message -->
+            <MessageStrip
+                visible="{= !!${/error}}"
+                text="{/error}"
+                type="Error"
+                showIcon="true"
+                class="sapUiSmallMargin" />
+
+            <!-- Date Selection -->
+            <VBox visible="{= !!${/event}}" class="sapUiSmallMargin">
+                <Title text="Select a Date" level="H4" class="sapUiSmallMarginBottom" />
+                <SegmentedButton
+                    id="dateSelector"
+                    selectionChange="onDateChange"
+                    selectedKey="{/selectedDate}"
+                    width="100%">
+                    <items>
+                        <!-- Items populated dynamically -->
+                    </items>
+                </SegmentedButton>
+            </VBox>
+
+            <!-- Time Slots -->
+            <Panel
+                visible="{= !!${/selectedDate}}"
+                headerText="Available Times for {/selectedDateFormatted}"
+                class="sapUiSmallMargin slotPanel">
+                
+                <FlexBox 
+                    id="slotsContainer"
+                    wrap="Wrap" 
+                    justifyContent="Center"
+                    class="sapUiSmallMargin">
+                    <!-- Slot buttons populated dynamically -->
+                </FlexBox>
+                
+                <!-- No slots message -->
+                <VBox id="noSlotsMessage" visible="false" alignItems="Center" class="sapUiMediumMargin">
+                    <core:Icon src="sap-icon://calendar" size="2rem" color="#999" />
+                    <Text text="No available slots for this date" class="sapUiSmallMarginTop" />
+                </VBox>
+            </Panel>
+        </content>
+    </Page>
+
+    <!-- Booking Dialog -->
+    <Dialog
+        id="bookingDialog"
+        title="Book: {/selectedSlot/dateFormatted} · {/selectedSlot/startTime}"
+        contentWidth="320px"
+        class="compactDialog">
+        <content>
+            <VBox class="sapUiTinyMargin">
+                <Label text="Name *" class="sapUiTinyMarginTop" />
+                <Input
+                    id="nameInput"
+                    value="{/attendee/name}"
+                    placeholder="Full name"
+                    width="100%" />
+                
+                <Label text="Email *" class="sapUiTinyMarginTop" />
+                <Input
+                    id="emailInput"
+                    value="{/attendee/email}"
+                    placeholder="your@email.com"
+                    type="Email"
+                    width="100%" />
+                
+                <Label text="Company" class="sapUiTinyMarginTop" />
+                <Input
+                    id="companyInput"
+                    value="{/attendee/company}"
+                    placeholder="Company name"
+                    width="100%" />
+                
+                <Label text="Job Title" class="sapUiTinyMarginTop" />
+                <Input
+                    id="jobTitleInput"
+                    value="{/attendee/jobTitle}"
+                    placeholder="Your role"
+                    width="100%" />
+                
+                <Label text="Phone" class="sapUiTinyMarginTop" />
+                <Input
+                    id="phoneInput"
+                    value="{/attendee/phone}"
+                    placeholder="+1 234 567 8900"
+                    type="Tel"
+                    width="100%" />
+                
+                <Label text="Areas of Interest" class="sapUiTinyMarginTop" />
+                <MultiComboBox
+                    id="interestsCombo"
+                    selectedKeys="{/attendee/areasOfInterest}"
+                    width="100%"
+                    placeholder="Select areas">
+                    <core:Item key="RISE" text="RISE with SAP" />
+                    <core:Item key="BTP" text="BTP" />
+                    <core:Item key="S4HANA" text="S/4HANA Migration" />
+                    <core:Item key="DATA" text="Data &amp; Analytics" />
+                    <core:Item key="INTEGRATION" text="Integration" />
+                    <core:Item key="ADVISORY" text="Advisory" />
+                    <core:Item key="MANAGED" text="Managed Services" />
+                </MultiComboBox>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button
+                text="Cancel"
+                press="onCancelBooking" />
+        </beginButton>
+        <endButton>
+            <Button
+                text="Confirm"
+                type="Emphasized"
+                press="onConfirmBooking" />
+        </endButton>
+    </Dialog>
+</mvc:View>

@@ -1,0 +1,12 @@
+{
+  "name": "booking-approuter",
+  "version": "1.0.0",
+  "description": "Application Router for Booking App",
+  "scripts": {
+    "start": "node node_modules/@sap/approuter/approuter.js"
+  },
+  "dependencies": {
+    "@sap/approuter": "^14"
+  }
+}
+

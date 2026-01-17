@@ -1,0 +1,70 @@
+_schema-version: '3.2'
+ID: booking-app
+version: 1.0.0
+description: Lemongrass Event Booking Application
+
+parameters:
+  enable-parallel-deployments: true
+
+modules:
+  # CAP Backend Service
+  - name: booking-srv
+    type: nodejs
+    path: srv
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 256M
+      disk-quota: 512M
+    properties:
+      NODE_ENV: production
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: booking-objectstore
+
+  # Application Router
+  - name: booking-app
+    type: approuter.nodejs
+    path: approuter
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 128M
+      disk-quota: 256M
+    properties:
+      TENANT_HOST_PATTERN: "^(.*)-${default-uri}"
+    requires:
+      - name: srv-api
+        group: destinations
+        properties:
+          name: srv-api
+          url: ~{srv-url}
+          forwardAuthToken: false
+
+  # Book UI (Static Files)
+  - name: booking-book-ui
+    type: html5
+    path: app/book/webapp
+    build-parameters:
+      builder: custom
+      commands: []
+      supported-platforms: []
+
+  # Manage UI (Static Files)  
+  - name: booking-manage-ui
+    type: html5
+    path: app/manage/webapp
+    build-parameters:
+      builder: custom
+      commands: []
+      supported-platforms: []
+
+resources:
+  # Object Store Service
+  - name: booking-objectstore
+    type: objectstore
+    parameters:
+      service: objectstore
+      service-plan: s3-standard
+

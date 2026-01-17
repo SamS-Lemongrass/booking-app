@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+gen/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# CAP generated
+_out/
+default-*.json
+
+# MTA build
+mta_archives/
+*.mtar
+
+# Temporary
+tmp/
+temp/
+
+# Runtime data (bookings, events stored at runtime)
+srv/data/
+

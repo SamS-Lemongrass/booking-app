@@ -1,0 +1,160 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:u="sap.ui.unified"
+    controllerName="lemongrass.booking.manage.controller.EventDashboard">
+    
+    <Page
+        id="eventDashboardPage"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        showHeader="false"
+        backgroundDesign="Solid"
+        busy="{/loading}">
+        
+        <content>
+            <!-- Hero Header Banner -->
+            <VBox class="eventHeroBanner" visible="{= !!${/event}}">
+                <!-- Top row: back and edit buttons -->
+                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                    <Button 
+                        icon="sap-icon://nav-back" 
+                        type="Transparent" 
+                        press="onNavBack"
+                        class="backButtonWhite" />
+                    <Button 
+                        icon="sap-icon://edit"
+                        type="Transparent"
+                        press="onEditEvent"
+                        tooltip="Edit Event"
+                        class="backButtonWhite" />
+                </HBox>
+                
+                <!-- Event info -->
+                <VBox class="sapUiSmallMarginTop">
+                    <Title text="{/event/name}" level="H1" class="heroTitle" />
+                    <Text text="{/event/location}" class="heroSubtitle" visible="{= !!${/event/location}}" />
+                    <HBox alignItems="Center" class="sapUiSmallMarginTop" wrap="Wrap">
+                        <HBox alignItems="Center" class="sapUiSmallMarginEnd">
+                            <core:Icon src="sap-icon://calendar" class="heroIcon" />
+                            <Text text="{/event/startDate} — {/event/endDate}" class="heroDateText" />
+                        </HBox>
+                        <HBox alignItems="Center">
+                            <core:Icon src="sap-icon://accept" class="heroIcon" />
+                            <Text text="{/stats/confirmed} confirmed" class="heroDateText" />
+                        </HBox>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- Quick Action Cards -->
+            <HBox class="sapUiMediumMargin actionCardsRow" wrap="Wrap" justifyContent="Center">
+                <VBox class="actionCard" alignItems="Center">
+                    <core:Icon src="sap-icon://appointment-2" size="2rem" class="actionCardIcon" />
+                    <Title text="{/stats/confirmed}" level="H2" class="actionCardNumber" />
+                    <Text text="Bookings" class="actionCardLabel" />
+                    <Button text="View All" type="Transparent" press="onBookingsPress" class="sapUiTinyMarginTop" />
+                </VBox>
+                
+                <VBox class="actionCard" alignItems="Center">
+                    <core:Icon src="sap-icon://qr-code" size="2rem" class="actionCardIcon" />
+                    <Text text="Share Event" class="actionCardLabel sapUiSmallMarginTop" />
+                    <Text text="QR Code &amp; Link" class="actionCardSubLabel" />
+                    <Button text="Share" type="Transparent" press="onCopyLink" class="sapUiTinyMarginTop" />
+                </VBox>
+                
+                <VBox class="actionCard" alignItems="Center">
+                    <core:Icon src="sap-icon://action-settings" size="2rem" class="actionCardIcon" />
+                    <Text text="Settings" class="actionCardLabel sapUiSmallMarginTop" />
+                    <Text text="Edit Details" class="actionCardSubLabel" />
+                    <Button text="Configure" type="Transparent" press="onEditEvent" class="sapUiTinyMarginTop" />
+                </VBox>
+            </HBox>
+
+            <!-- Upcoming Bookings Section -->
+            <Panel
+                visible="{= ${/upcomingBookings} &amp;&amp; ${/upcomingBookings}.length > 0}"
+                class="sapUiSmallMargin bookingsPanel">
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="Upcoming Bookings" level="H4" />
+                        <ToolbarSpacer />
+                        <Button text="View All" type="Transparent" press="onBookingsPress" />
+                    </OverflowToolbar>
+                </headerToolbar>
+                <List
+                    items="{/upcomingBookings}"
+                    mode="None">
+                    <ObjectListItem
+                        title="{attendee/name}"
+                        intro="{date} · {startTime} - {endTime}"
+                        type="Navigation"
+                        press="onBookingPress"
+                        icon="sap-icon://person-placeholder">
+                        <firstStatus>
+                            <ObjectStatus
+                                text="{status}"
+                                state="{= ${status} === 'CONFIRMED' ? 'Success' : 'Error' }" />
+                        </firstStatus>
+                        <attributes>
+                            <ObjectAttribute text="{attendee/company}" visible="{= !!${attendee/company}}" />
+                            <ObjectAttribute text="{attendee/phone}" visible="{= !!${attendee/phone}}" />
+                        </attributes>
+                    </ObjectListItem>
+                </List>
+            </Panel>
+            
+            <!-- Empty State with Illustration -->
+            <IllustratedMessage
+                visible="{= !${/upcomingBookings} || ${/upcomingBookings}.length === 0}"
+                illustrationType="sapIllus-EmptyCalendar"
+                title="No Bookings Yet"
+                description="Share your event link to start receiving bookings"
+                class="sapUiLargeMarginTop">
+                <additionalContent>
+                    <Button
+                        text="Share Event Link"
+                        type="Emphasized"
+                        icon="sap-icon://share-2"
+                        press="onCopyLink" />
+                </additionalContent>
+            </IllustratedMessage>
+        </content>
+    </Page>
+    
+    <!-- Share Dialog with QR Code -->
+    <Dialog
+        id="shareDialog"
+        title="Share Event"
+        contentWidth="340px"
+        class="sapUiContentPadding">
+        <content>
+            <VBox alignItems="Center" class="sapUiSmallMargin">
+                <Text text="Scan QR code or copy link" class="sapUiSmallMarginBottom" />
+                
+                <VBox id="qrCodeContainer" alignItems="Center" class="qrCodeBox sapUiMediumMarginBottom">
+                    <core:HTML content="&lt;div id='qrcode'&gt;&lt;/div&gt;" />
+                </VBox>
+                
+                <Input
+                    id="shareLinkInput"
+                    value="{/shareLink}"
+                    editable="false"
+                    width="100%"
+                    class="sapUiSmallMarginBottom" />
+                
+                <Button
+                    text="Copy Link"
+                    icon="sap-icon://copy"
+                    type="Emphasized"
+                    press="onCopyLinkFromDialog"
+                    width="100%" />
+            </VBox>
+        </content>
+        <endButton>
+            <Button text="Close" press="onCloseShareDialog" />
+        </endButton>
+    </Dialog>
+</mvc:View>

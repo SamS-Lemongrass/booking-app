@@ -1,0 +1,172 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    controllerName="lemongrass.booking.manage.controller.Dashboard">
+    <Page
+        id="dashboardPage"
+        title="Host Dashboard"
+        showNavButton="false"
+        busy="{/loading}">
+        <content>
+            <!-- Error Message -->
+            <MessageStrip
+                visible="{= !!${/error}}"
+                text="{/error}"
+                type="Error"
+                showIcon="true"
+                class="sapUiSmallMargin" />
+            
+            <!-- Welcome Header -->
+            <ObjectHeader
+                visible="{= !!${/profile}}"
+                title="{/profile/displayName}"
+                intro="Welcome back!"
+                icon="sap-icon://person-placeholder"
+                class="sapUiSmallMargin">
+                <statuses>
+                    <ObjectStatus
+                        text="{= ${/stats/upcoming} + ' upcoming bookings'}"
+                        state="Success" />
+                </statuses>
+                <attributes>
+                    <ObjectAttribute
+                        visible="{= !!${/profile/hostToken}}"
+                        title="Booking Link"
+                        text="/book/{/profile/hostToken}" />
+                </attributes>
+            </ObjectHeader>
+
+            <!-- Navigation Tiles -->
+            <l:HorizontalLayout
+                visible="{= !!${/profile}}"
+                class="sapUiSmallMargin"
+                allowWrapping="true">
+                
+                <GenericTile
+                    header="Profile"
+                    subheader="Edit your display information"
+                    press="onProfilePress"
+                    class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <NumericContent
+                                    icon="sap-icon://person-placeholder"
+                                    withMargin="false" />
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+
+                <GenericTile
+                    header="Availability"
+                    subheader="Configure your schedule"
+                    press="onAvailabilityPress"
+                    class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <NumericContent
+                                    icon="sap-icon://calendar"
+                                    withMargin="false" />
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+
+                <GenericTile
+                    header="Bookings"
+                    subheader="{= ${/stats/total} + ' total bookings'}"
+                    press="onBookingsPress"
+                    class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <NumericContent
+                                    value="{/stats/upcoming}"
+                                    icon="sap-icon://appointment"
+                                    withMargin="false" />
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+            </l:HorizontalLayout>
+
+            <!-- Stats Summary -->
+            <Panel
+                visible="{= !!${/profile}}"
+                headerText="Statistics"
+                class="sapUiSmallMargin">
+                <l:Grid defaultSpan="L3 M6 S12">
+                    <VBox alignItems="Center" class="sapUiSmallMargin">
+                        <ObjectNumber
+                            number="{/stats/total}"
+                            unit="Total"
+                            state="Information" />
+                        <Text text="All Bookings" />
+                    </VBox>
+                    <VBox alignItems="Center" class="sapUiSmallMargin">
+                        <ObjectNumber
+                            number="{/stats/confirmed}"
+                            unit="Active"
+                            state="Success" />
+                        <Text text="Confirmed" />
+                    </VBox>
+                    <VBox alignItems="Center" class="sapUiSmallMargin">
+                        <ObjectNumber
+                            number="{/stats/cancelled}"
+                            unit="Cancelled"
+                            state="Error" />
+                        <Text text="Cancelled" />
+                    </VBox>
+                    <VBox alignItems="Center" class="sapUiSmallMargin">
+                        <ObjectNumber
+                            number="{/stats/upcoming}"
+                            unit="Upcoming"
+                            state="Success" />
+                        <Text text="Future Bookings" />
+                    </VBox>
+                </l:Grid>
+            </Panel>
+
+            <!-- Upcoming Bookings Preview -->
+            <Panel
+                visible="{= ${/upcomingBookings}.length > 0}"
+                headerText="Upcoming Bookings"
+                class="sapUiSmallMargin">
+                <Table
+                    items="{/upcomingBookings}"
+                    growing="true"
+                    growingThreshold="5">
+                    <columns>
+                        <Column>
+                            <Text text="Date" />
+                        </Column>
+                        <Column>
+                            <Text text="Time" />
+                        </Column>
+                        <Column>
+                            <Text text="Attendee" />
+                        </Column>
+                        <Column>
+                            <Text text="Company" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{date}" />
+                                <Text text="{startTime} - {endTime}" />
+                                <Text text="{attendee/name}" />
+                                <Text text="{attendee/company}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>
+

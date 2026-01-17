@@ -1,0 +1,102 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    controllerName="lemongrass.booking.manage.controller.Profile">
+    <Page
+        id="profilePage"
+        title="Edit Profile"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        busy="{/loading}">
+        <content>
+            <Panel headerText="Profile Information" class="sapUiSmallMargin">
+                <form:SimpleForm
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    labelSpanL="3"
+                    labelSpanM="3"
+                    emptySpanL="4"
+                    emptySpanM="4"
+                    columnsL="1"
+                    columnsM="1">
+                    
+                    <Label text="Host ID" />
+                    <Text text="{/profile/hostId}" />
+                    
+                    <Label text="Display Name" required="true" />
+                    <Input
+                        id="displayName"
+                        value="{/profile/displayName}"
+                        placeholder="Your display name" />
+                    
+                    <Label text="Title" />
+                    <Input
+                        id="title"
+                        value="{/profile/title}"
+                        placeholder="e.g., Senior Consultant" />
+                    
+                    <Label text="Email" />
+                    <Input
+                        id="email"
+                        value="{/profile/email}"
+                        type="Email"
+                        placeholder="your.email@lemongrass.com" />
+                    
+                    <Label text="Location" />
+                    <Input
+                        id="location"
+                        value="{/profile/location}"
+                        placeholder="e.g., London Office or Online" />
+                    
+                    <Label text="Meeting URL" />
+                    <Input
+                        id="meetingUrl"
+                        value="{/profile/meetingUrl}"
+                        type="Url"
+                        placeholder="Teams/Zoom meeting link" />
+                    
+                    <Label text="Description" />
+                    <TextArea
+                        id="description"
+                        value="{/profile/description}"
+                        rows="3"
+                        placeholder="Brief description shown to attendees" />
+                </form:SimpleForm>
+            </Panel>
+            
+            <Panel headerText="Booking Link" class="sapUiSmallMargin">
+                <VBox class="sapUiSmallMargin">
+                    <Label text="Share this link with attendees:" />
+                    <HBox alignItems="Center">
+                        <Input
+                            id="bookingLink"
+                            value="/book"
+                            editable="false"
+                            width="300px"
+                            class="sapUiSmallMarginEnd" />
+                        <Button
+                            icon="sap-icon://copy"
+                            tooltip="Copy to clipboard"
+                            press="onCopyLink" />
+                    </HBox>
+                </VBox>
+            </Panel>
+        </content>
+        
+        <footer>
+            <Bar>
+                <contentRight>
+                    <Button
+                        text="Save"
+                        type="Emphasized"
+                        press="onSave"
+                        busy="{/saving}" />
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>
+

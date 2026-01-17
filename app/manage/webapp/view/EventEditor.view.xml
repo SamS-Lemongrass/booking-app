@@ -1,0 +1,164 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    controllerName="lemongrass.booking.manage.controller.EventEditor">
+    <Page
+        id="eventEditorPage"
+        title="{= ${/isNew} ? 'New Event' : 'Edit Event'}"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        busy="{/loading}">
+        <headerContent>
+            <Button
+                text="View Bookings"
+                icon="sap-icon://calendar"
+                press="onViewBookings"
+                visible="{= !${/isNew}}" />
+        </headerContent>
+        
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <!-- Basic Info -->
+                <Panel headerText="Event Details">
+                    <VBox class="sapUiSmallMargin">
+                        <Label text="Event Name" required="true" />
+                        <Input
+                            id="nameInput"
+                            value="{/event/name}"
+                            placeholder="e.g., SAP Sapphire 2026"
+                            width="100%" />
+                        
+                        <Label text="URL Slug" required="true" class="sapUiSmallMarginTop" />
+                        <Input
+                            id="slugInput"
+                            value="{/event/slug}"
+                            placeholder="e.g., sapphire-2026"
+                            width="100%"
+                            enabled="{/isNew}"
+                            description="Only lowercase letters, numbers, and hyphens" />
+                        
+                        <Label text="Location" class="sapUiSmallMarginTop" />
+                        <Input
+                            id="locationInput"
+                            value="{/event/location}"
+                            placeholder="e.g., Orlando Convention Center"
+                            width="100%" />
+                    </VBox>
+                </Panel>
+                
+                <!-- Dates -->
+                <Panel headerText="Event Dates" class="sapUiSmallMarginTop">
+                    <HBox class="sapUiSmallMargin" wrap="Wrap">
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="Start Date" required="true" />
+                            <DatePicker
+                                id="startDatePicker"
+                                value="{/event/startDate}"
+                                valueFormat="yyyy-MM-dd"
+                                displayFormat="medium"
+                                width="180px" />
+                        </VBox>
+                        <VBox>
+                            <Label text="End Date" required="true" />
+                            <DatePicker
+                                id="endDatePicker"
+                                value="{/event/endDate}"
+                                valueFormat="yyyy-MM-dd"
+                                displayFormat="medium"
+                                width="180px" />
+                        </VBox>
+                    </HBox>
+                </Panel>
+                
+                <!-- Time Settings -->
+                <Panel headerText="Booking Slots" class="sapUiSmallMarginTop">
+                    <VBox class="sapUiSmallMargin">
+                        <Label text="Slot Duration" />
+                        <Select
+                            id="durationSelect"
+                            selectedKey="{/event/slotDurationMins}"
+                            width="150px">
+                            <core:Item key="10" text="10 minutes" />
+                            <core:Item key="15" text="15 minutes" />
+                            <core:Item key="20" text="20 minutes" />
+                            <core:Item key="30" text="30 minutes" />
+                            <core:Item key="45" text="45 minutes" />
+                            <core:Item key="60" text="60 minutes" />
+                        </Select>
+                        
+                        <Label text="Daily Availability" class="sapUiMediumMarginTop" />
+                        <Text text="Times when bookings are available each day" class="sapUiTinyMarginBottom" />
+                        
+                        <HBox alignItems="End" class="sapUiTinyMarginTop">
+                            <VBox class="sapUiTinyMarginEnd">
+                                <Label text="Start Time" />
+                                <TimePicker
+                                    id="windowStartTime"
+                                    value="{/event/dailyWindows/0/startTime}"
+                                    valueFormat="HH:mm"
+                                    displayFormat="HH:mm"
+                                    width="100px" />
+                            </VBox>
+                            <VBox>
+                                <Label text="End Time" />
+                                <TimePicker
+                                    id="windowEndTime"
+                                    value="{/event/dailyWindows/0/endTime}"
+                                    valueFormat="HH:mm"
+                                    displayFormat="HH:mm"
+                                    width="100px" />
+                            </VBox>
+                        </HBox>
+                        
+                        <Label text="Timezone" class="sapUiMediumMarginTop" />
+                        <Select
+                            id="timezoneSelect"
+                            selectedKey="{/event/timezone}"
+                            width="250px">
+                            <core:Item key="Europe/London" text="Europe/London (GMT)" />
+                            <core:Item key="Europe/Paris" text="Europe/Paris (CET)" />
+                            <core:Item key="America/New_York" text="America/New_York (EST)" />
+                            <core:Item key="America/Chicago" text="America/Chicago (CST)" />
+                            <core:Item key="America/Los_Angeles" text="America/Los_Angeles (PST)" />
+                            <core:Item key="Asia/Singapore" text="Asia/Singapore (SGT)" />
+                            <core:Item key="Australia/Sydney" text="Australia/Sydney (AEDT)" />
+                        </Select>
+                    </VBox>
+                </Panel>
+                
+                <!-- Booking Link Preview -->
+                <Panel headerText="Booking Link" class="sapUiSmallMarginTop" visible="{= !!${/event/slug}}">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="Share this link for people to book:" />
+                        <Link
+                            text="{= '/book/' + ${/event/slug}}"
+                            href="{= '/book/' + ${/event/slug}}"
+                            target="_blank"
+                            class="sapUiTinyMarginTop" />
+                    </VBox>
+                </Panel>
+            </VBox>
+        </content>
+        
+        <footer>
+            <Bar>
+                <contentRight>
+                    <Button
+                        text="Delete Event"
+                        type="Reject"
+                        icon="sap-icon://delete"
+                        press="onDeleteEvent"
+                        visible="{= !${/isNew}}" />
+                    <Button
+                        text="Save"
+                        type="Emphasized"
+                        icon="sap-icon://save"
+                        press="onSave" />
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>
+

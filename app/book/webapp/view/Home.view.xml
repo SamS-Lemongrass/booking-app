@@ -1,0 +1,23 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="lemongrass.booking.book.controller.Home">
+    <Page
+        title="Lemongrass Booking"
+        showNavButton="false">
+        <content>
+            <VBox alignItems="Center" justifyContent="Center" class="sapUiLargeMargin">
+                <core:Icon
+                    src="sap-icon://calendar"
+                    size="5rem"
+                    color="#0a6ed1"
+                    class="sapUiMediumMarginBottom" />
+                <Title text="Welcome to Lemongrass Booking" level="H1" class="sapUiSmallMarginBottom" />
+                <Text text="Please use your booking link to schedule a meeting." class="sapUiSmallMarginBottom" />
+                <Text text="If you don't have a link, please contact your Lemongrass representative." />
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
+

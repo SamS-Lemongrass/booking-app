@@ -1,0 +1,404 @@
+/* Lemongrass Host Management Styles */
+
+.sapUiBody {
+    background-color: #f7f7f7;
+}
+
+/* Generic tile styling */
+.sapMGT {
+    margin-right: 16px;
+    margin-bottom: 16px;
+}
+
+/* Panel styling */
+.sapMPanel {
+    background-color: #ffffff;
+    border-radius: 8px;
+}
+
+/* Table styling */
+.sapMListTbl {
+    background-color: #ffffff;
+}
+
+/* Object header styling */
+.sapMOH {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+/* Form styling */
+.sapUiFormResGridCont {
+    background-color: transparent;
+}
+
+/* Stats numbers */
+.sapMObjectNumber {
+    font-size: 2rem;
+}
+
+/* Switch styling */
+.sapMSwt {
+    margin: 0;
+}
+
+/* TimePicker width */
+.sapMTimePicker {
+    width: 100px;
+}
+
+/* Mobile-friendly booking list */
+.sapMList .sapMObjLItem {
+    padding: 12px 16px;
+}
+
+.sapMObjLTitle {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.sapMObjLIntro {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.sapMObjLAttrRow {
+    margin-top: 4px;
+}
+
+/* Compact filters on mobile */
+@media (max-width: 600px) {
+    .sapMTB {
+        padding: 8px;
+    }
+    
+    .sapMInputBase {
+        font-size: 14px;
+    }
+    
+    .sapMSlt {
+        min-width: 80px;
+    }
+    
+    .sapMObjLItem {
+        border-bottom: 1px solid #e5e5e5;
+    }
+    
+    .sapMObjLTitle {
+        font-size: 0.95rem;
+    }
+    
+    .sapMObjLAttr {
+        font-size: 0.8rem;
+    }
+}
+
+/* Action sheet styling */
+.sapMActionSheet .sapMBtn {
+    justify-content: flex-start;
+}
+
+/* Booking Detail Page */
+.sapMFeedListItem {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.sapMFeedListItemText {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.sapMFeedListItemFooter {
+    font-size: 0.75rem;
+    color: #666;
+}
+
+/* Panel compact styling */
+.sapMPanel .sapMPanelContent {
+    padding: 0;
+}
+
+/* Notes/Actions input area */
+.sapMPanel .sapMTextArea {
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+}
+
+/* Quick action buttons */
+.sapMOvFlwTB .sapMBtn {
+    min-width: auto;
+}
+
+@media (max-width: 600px) {
+    .sapMOH {
+        padding: 12px;
+    }
+    
+    .sapMOHTitle {
+        font-size: 1.1rem;
+    }
+    
+    .sapMFeedListItemText {
+        font-size: 0.85rem;
+    }
+}
+
+/* Action items */
+.actionDone {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.actionWho {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Dashboard Statistics */
+.statBox {
+    min-width: 120px;
+    padding: 16px;
+    background: #fafafa;
+    border-radius: 8px;
+}
+
+.statNumber {
+    font-size: 2.5rem !important;
+    color: #0a6ed1;
+}
+
+.statNumber.statSuccess {
+    color: #107e3e !important;
+}
+
+.statLabel {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 4px;
+}
+
+/* QR Code Box */
+.qrCodeBox {
+    background: #f5f5f5;
+    border-radius: 12px;
+    padding: 8px;
+}
+
+/* ========================================
+   Event Dashboard - Hero Banner
+   ======================================== */
+.eventHeroBanner {
+    background: linear-gradient(135deg, #0a6ed1 0%, #0854a0 100%);
+    padding: 24px;
+    color: white;
+    margin-bottom: -20px;
+    border-radius: 0 0 24px 24px;
+}
+
+.heroBannerContent {
+    max-width: 600px;
+}
+
+.heroTitle {
+    color: white !important;
+    font-size: 1.75rem !important;
+    font-weight: 600 !important;
+    margin-top: 12px !important;
+}
+
+.heroSubtitle {
+    color: rgba(255,255,255,0.9) !important;
+    font-size: 1rem;
+    margin-top: 4px;
+}
+
+.heroIcon {
+    color: rgba(255,255,255,0.8) !important;
+    margin-right: 8px;
+}
+
+.heroDateText {
+    color: rgba(255,255,255,0.9) !important;
+    font-size: 0.9rem;
+}
+
+.backButtonWhite .sapMBtnIcon {
+    color: white !important;
+}
+
+/* ========================================
+   Action Cards
+   ======================================== */
+.actionCardsRow {
+    margin-top: 32px !important;
+    gap: 16px;
+}
+
+.actionCard {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 24px;
+    min-width: 140px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.actionCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.actionCardIcon {
+    color: #0a6ed1 !important;
+}
+
+.actionCardNumber {
+    color: #0a6ed1 !important;
+    margin-top: 8px !important;
+}
+
+.actionCardLabel {
+    font-weight: 600;
+    color: #333;
+}
+
+.actionCardSubLabel {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* ========================================
+   Link Card
+   ======================================== */
+.linkCard {
+    background: #e8f4fd;
+    border-radius: 12px;
+    padding: 12px 16px;
+    border: 1px dashed #0a6ed1;
+}
+
+.linkText {
+    font-family: monospace;
+    color: #0a6ed1;
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   Bookings Panel
+   ======================================== */
+.bookingsPanel {
+    border-radius: 16px !important;
+    overflow: hidden;
+}
+
+.bookingsPanel .sapMPanelHdr {
+    background: #fafafa;
+}
+
+/* ========================================
+   QR Code Dialog
+   ======================================== */
+.qrCodeBox {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ========================================
+   Events List Page
+   ======================================== */
+.eventsHeaderBanner {
+    background: linear-gradient(135deg, #354a5f 0%, #2c3e50 100%);
+    padding: 24px;
+    color: white;
+}
+
+.eventsHeaderTitle {
+    color: white !important;
+    font-size: 1.5rem !important;
+    font-weight: 600 !important;
+}
+
+.eventsHeaderSubtitle {
+    color: rgba(255,255,255,0.8) !important;
+    margin-top: 4px;
+}
+
+.newEventButton {
+    border-radius: 8px !important;
+}
+
+.eventsList {
+    background: transparent !important;
+}
+
+.eventListItem {
+    background: white;
+    border-radius: 12px !important;
+    margin-bottom: 12px !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* ========================================
+   Mobile Responsive
+   ======================================== */
+@media (max-width: 600px) {
+    .eventHeroBanner {
+        padding: 16px;
+        border-radius: 0 0 16px 16px;
+    }
+    
+    .heroTitle {
+        font-size: 1.4rem !important;
+    }
+    
+    .heroBannerContent {
+        flex-direction: column !important;
+    }
+    
+    .heroBannerContent > .sapMVBox:last-child {
+        flex-direction: row !important;
+        margin-top: 16px;
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .actionCardsRow {
+        margin-top: 24px !important;
+        gap: 12px;
+    }
+    
+    .actionCard {
+        padding: 16px;
+        min-width: 100px;
+        flex: 1;
+    }
+    
+    .actionCardIcon {
+        font-size: 1.5rem !important;
+    }
+    
+    .linkCard {
+        margin-left: 12px !important;
+        margin-right: 12px !important;
+    }
+}
+
+/* Event Dashboard header on mobile */
+@media (max-width: 480px) {
+    .sapMOHAttr {
+        font-size: 0.8rem;
+    }
+    
+    .sapMObjLIntro {
+        font-size: 0.8rem;
+    }
+    
+    .sapMObjLTitle {
+        font-size: 0.9rem;
+    }
+}
+

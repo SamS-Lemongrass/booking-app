@@ -1,0 +1,120 @@
+{
+  "_version": "1.32.0",
+  "sap.app": {
+    "id": "lemongrass.booking.manage",
+    "type": "application",
+    "title": "Event Management",
+    "description": "Manage booking events",
+    "applicationVersion": {
+      "version": "2.0.0"
+    },
+    "dataSources": {
+      "eventsAPI": {
+        "uri": "/api/events/",
+        "type": "JSON"
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "lemongrass.booking.manage.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.108.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.unified": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "models": {
+      "": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {}
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "lemongrass.booking.manage.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "async": true
+      },
+      "routes": [
+        {
+          "pattern": "",
+          "name": "events",
+          "target": "events"
+        },
+        {
+          "pattern": "event/new",
+          "name": "newEvent",
+          "target": "eventEditor"
+        },
+        {
+          "pattern": "event/{slug}",
+          "name": "eventDashboard",
+          "target": "eventDashboard"
+        },
+        {
+          "pattern": "event/{slug}/edit",
+          "name": "editEvent",
+          "target": "eventEditor"
+        },
+        {
+          "pattern": "event/{slug}/bookings",
+          "name": "eventBookings",
+          "target": "eventBookings"
+        },
+        {
+          "pattern": "event/{slug}/booking/{bookingId}",
+          "name": "eventBookingDetail",
+          "target": "eventBookingDetail"
+        }
+      ],
+      "targets": {
+        "events": {
+          "viewName": "Events",
+          "viewLevel": 1
+        },
+        "eventDashboard": {
+          "viewName": "EventDashboard",
+          "viewLevel": 2
+        },
+        "eventEditor": {
+          "viewName": "EventEditor",
+          "viewLevel": 2
+        },
+        "eventBookings": {
+          "viewName": "EventBookings",
+          "viewLevel": 2
+        },
+        "eventBookingDetail": {
+          "viewName": "EventBookingDetail",
+          "viewLevel": 3
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,290 @@
+/* ========================================
+   Lemongrass Booking App Styles
+   ======================================== */
+
+.sapUiBody {
+    background-color: #f7f7f7;
+}
+
+/* ========================================
+   Blue Hero Banner (Booking Page)
+   ======================================== */
+.bookingHeroBanner {
+    background: linear-gradient(135deg, #0a6ed1 0%, #0854a0 100%);
+    padding: 32px 24px;
+    color: white;
+    text-align: center;
+}
+
+.bookingHeroBanner .heroTitle {
+    color: white !important;
+    font-size: 1.75rem !important;
+    font-weight: 600 !important;
+}
+
+.bookingHeroBanner .heroSubtitle {
+    color: rgba(255,255,255,0.9) !important;
+    font-size: 1rem;
+    margin-top: 8px;
+}
+
+.bookingHeroBanner .heroIcon {
+    color: rgba(255,255,255,0.8) !important;
+    margin-right: 8px;
+}
+
+.bookingHeroBanner .heroDateText {
+    color: rgba(255,255,255,0.9) !important;
+}
+
+/* ========================================
+   Green Success Banner (Confirmation Page)
+   ======================================== */
+.confirmationHeroBanner {
+    background: linear-gradient(135deg, #107e3e 0%, #0a6129 100%);
+    padding: 40px 24px;
+    color: white;
+    text-align: center;
+}
+
+.confirmIcon {
+    color: white !important;
+    margin-bottom: 16px;
+}
+
+.confirmTitle {
+    color: white !important;
+    font-size: 1.75rem !important;
+    font-weight: 600 !important;
+}
+
+.confirmSubtitle {
+    color: rgba(255,255,255,0.9) !important;
+    margin-top: 12px;
+}
+
+/* ========================================
+   Lemongrass Banner - Black
+   ======================================== */
+.lgBanner {
+    background: #1a1a1a;
+    padding: 12px 16px;
+    margin: 0;
+    border-radius: 0;
+}
+
+.lgBannerRow {
+    gap: 8px;
+}
+
+.lgBannerItem {
+    gap: 6px;
+}
+
+.lgBannerIcon {
+    color: rgba(255,255,255,0.8) !important;
+    font-size: 1rem;
+}
+
+.lgBannerText {
+    color: white !important;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.lgBannerDot {
+    color: rgba(255,255,255,0.4) !important;
+    margin: 0 4px;
+}
+
+.lgBannerLogo {
+    margin-left: 6px;
+}
+
+/* ========================================
+   Date Selector
+   ======================================== */
+#dateSelector {
+    width: 100%;
+}
+
+#dateSelector .sapMSegBBtn {
+    flex: 1;
+    min-width: 45px;
+}
+
+#dateSelector .sapMSegBBtnInner {
+    padding: 10px 8px;
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   Compact Booking Dialog
+   ======================================== */
+.compactDialog .sapMDialogSection {
+    padding: 0.5rem;
+}
+
+.compactDialog .sapMLabel {
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+}
+
+.compactDialog .sapMInput {
+    height: 2.2rem;
+}
+
+.compactDialog .sapMMultiComboBox {
+    height: 2.2rem;
+}
+
+/* ========================================
+   Slot Selection Panel
+   ======================================== */
+.slotPanel {
+    border-radius: 12px !important;
+    overflow: hidden;
+}
+
+/* Time Slot Buttons */
+.slotTimeButton {
+    margin: 4px !important;
+    min-width: 70px;
+    border-radius: 8px !important;
+}
+
+.slotTimeButton .sapMBtnInner {
+    background: #e8f5e9 !important;
+    border: 1px solid #4caf50 !important;
+    color: #2e7d32 !important;
+    font-weight: 500;
+    border-radius: 8px !important;
+}
+
+.slotTimeButton:hover .sapMBtnInner {
+    background: #c8e6c9 !important;
+}
+
+/* ========================================
+   Confirmation Page Details
+   ======================================== */
+.detailsPanel {
+    border-radius: 12px !important;
+}
+
+.detailRow {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.detailRow:last-child {
+    border-bottom: none;
+}
+
+.detailIcon {
+    color: #0a6ed1 !important;
+    font-size: 1.25rem;
+    margin-right: 16px;
+    width: 24px;
+}
+
+.detailLabel {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.detailValue {
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.calendarButton {
+    min-width: 200px;
+}
+
+.calendarHint {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.bookingIdText {
+    font-size: 0.75rem;
+    color: #999;
+}
+
+/* ========================================
+   Dialog Styling
+   ======================================== */
+.sapMDialog {
+    border-radius: 12px !important;
+}
+
+/* ========================================
+   Mobile Responsive
+   ======================================== */
+@media (max-width: 600px) {
+    .bookingHeroBanner {
+        padding: 24px 16px;
+    }
+    
+    .bookingHeroBanner .heroTitle {
+        font-size: 1.4rem !important;
+    }
+    
+    .confirmationHeroBanner {
+        padding: 32px 16px;
+    }
+    
+    .confirmTitle {
+        font-size: 1.4rem !important;
+    }
+    
+    /* Black banner mobile */
+    .lgBanner {
+        padding: 10px 12px;
+    }
+    
+    .lgBannerRow {
+        gap: 4px;
+    }
+    
+    .lgBannerText {
+        font-size: 0.7rem;
+    }
+    
+    .lgBannerIcon {
+        font-size: 0.8rem;
+    }
+    
+    .lgBannerLogo {
+        height: 1.1rem !important;
+    }
+    
+    .lgBannerDot {
+        margin: 0 4px;
+    }
+    
+    /* Date selector mobile */
+    #dateSelector .sapMSegBBtn {
+        min-width: 40px;
+    }
+    
+    #dateSelector .sapMSegBBtnInner {
+        padding: 8px 4px;
+        font-size: 0.85rem;
+    }
+    
+    /* Slot buttons mobile */
+    .slotTimeButton {
+        min-width: 60px;
+    }
+    
+    .detailRow {
+        padding: 10px 0;
+    }
+    
+    .detailIcon {
+        font-size: 1rem;
+        margin-right: 12px;
+    }
+}

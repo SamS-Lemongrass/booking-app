@@ -1,0 +1,78 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="lemongrass.booking.manage.controller.Events">
+    <Page
+        id="eventsPage"
+        showHeader="false"
+        backgroundDesign="Solid"
+        busy="{/loading}">
+        
+        <content>
+            <!-- Header Banner -->
+            <VBox class="eventsHeaderBanner">
+                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                    <VBox>
+                        <Title text="My Events" level="H1" class="eventsHeaderTitle" />
+                        <Text text="Manage your booking events" class="eventsHeaderSubtitle" />
+                    </VBox>
+                    <Button
+                        icon="sap-icon://add"
+                        text="New Event"
+                        type="Emphasized"
+                        press="onCreateEvent"
+                        class="newEventButton" />
+                </HBox>
+            </VBox>
+            
+            <!-- Events List -->
+            <List
+                id="eventsList"
+                items="{/events}"
+                mode="None"
+                class="sapUiSmallMargin eventsList">
+                <items>
+                    <ObjectListItem
+                        title="{name}"
+                        intro="/book/{slug}"
+                        type="Navigation"
+                        press="onEventPress"
+                        icon="sap-icon://calendar"
+                        class="eventListItem">
+                        <firstStatus>
+                            <ObjectStatus
+                                text="{bookingCount} bookings"
+                                state="Success" />
+                        </firstStatus>
+                        <attributes>
+                            <ObjectAttribute 
+                                title="Dates" 
+                                text="{startDate} — {endDate}" />
+                            <ObjectAttribute 
+                                title="Location" 
+                                text="{location}"
+                                visible="{= !!${location}}" />
+                        </attributes>
+                    </ObjectListItem>
+                </items>
+            </List>
+            
+            <!-- Empty State -->
+            <IllustratedMessage
+                visible="{= !${/events} || ${/events}.length === 0}"
+                illustrationType="sapIllus-AddColumn"
+                title="No Events Yet"
+                description="Create your first event to start accepting bookings">
+                <additionalContent>
+                    <Button
+                        text="Create Event"
+                        type="Emphasized"
+                        icon="sap-icon://add"
+                        press="onCreateEvent" />
+                </additionalContent>
+            </IllustratedMessage>
+        </content>
+    </Page>
+</mvc:View>
+

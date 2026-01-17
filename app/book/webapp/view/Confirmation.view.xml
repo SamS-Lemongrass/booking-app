@@ -1,0 +1,119 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="lemongrass.booking.book.controller.Confirmation">
+    <Page
+        id="confirmationPage"
+        showHeader="false"
+        backgroundDesign="Solid"
+        busy="{/loading}">
+        <content>
+            <!-- Success Hero Banner -->
+            <VBox 
+                class="confirmationHeroBanner"
+                visible="{= !!${/booking}}"
+                alignItems="Center">
+                <core:Icon
+                    src="sap-icon://accept"
+                    size="3rem"
+                    class="confirmIcon" />
+                <Title 
+                    text="Booking Confirmed!" 
+                    level="H1" 
+                    class="confirmTitle" />
+                <Text 
+                    text="A confirmation has been sent to {/booking/attendee/email}" 
+                    class="confirmSubtitle" />
+            </VBox>
+
+            <!-- Booking Details Card -->
+            <Panel 
+                visible="{= !!${/booking}}"
+                headerText="Booking Details"
+                class="sapUiSmallMargin detailsPanel">
+                
+                <VBox class="sapUiSmallMargin">
+                    <HBox alignItems="Center" class="detailRow">
+                        <core:Icon src="sap-icon://calendar" class="detailIcon" />
+                        <VBox>
+                            <Text text="{/booking/dateFormatted}" class="detailLabel" />
+                            <Text text="{/booking/startTime} - {/booking/endTime}" class="detailValue" />
+                        </VBox>
+                    </HBox>
+                    
+                    <HBox alignItems="Center" class="detailRow">
+                        <core:Icon src="sap-icon://world" class="detailIcon" />
+                        <VBox>
+                            <Text text="Timezone" class="detailLabel" />
+                            <Text text="{/booking/timezone}" class="detailValue" />
+                        </VBox>
+                    </HBox>
+                    
+                    <HBox alignItems="Center" class="detailRow">
+                        <core:Icon src="sap-icon://person-placeholder" class="detailIcon" />
+                        <VBox>
+                            <Text text="Attendee" class="detailLabel" />
+                            <Text text="{/booking/attendee/name}" class="detailValue" />
+                        </VBox>
+                    </HBox>
+                    
+                    <HBox alignItems="Center" class="detailRow" visible="{= !!${/booking/attendee/company}}">
+                        <core:Icon src="sap-icon://factory" class="detailIcon" />
+                        <VBox>
+                            <Text text="Company" class="detailLabel" />
+                            <Text text="{/booking/attendee/company}" class="detailValue" />
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </Panel>
+            
+            <!-- Add to Calendar -->
+            <VBox alignItems="Center" class="sapUiMediumMargin">
+                <Button
+                    text="Add to Calendar"
+                    icon="sap-icon://appointment-2"
+                    type="Emphasized"
+                    press="onDownloadICS"
+                    class="calendarButton" />
+                <Text text="Download .ics file for your calendar" class="sapUiTinyMarginTop calendarHint" />
+            </VBox>
+
+            <!-- Error State -->
+            <IllustratedMessage 
+                visible="{= !!${/error}}"
+                illustrationType="sapIllus-ErrorScreen"
+                title="Booking Not Found"
+                description="{/error}" />
+
+            <!-- Lemongrass Banner -->
+            <VBox class="lgBanner sapUiSmallMargin" alignItems="Center" visible="{= !!${/booking}}">
+                <HBox alignItems="Center" justifyContent="Center" wrap="Wrap" class="lgBannerRow">
+                    <HBox alignItems="Center" class="lgBannerItem">
+                        <core:Icon src="sap-icon://ai" class="lgBannerIcon" />
+                        <Text text="Made with AI" class="lgBannerText" />
+                    </HBox>
+                    <Text text="·" class="lgBannerDot" />
+                    <HBox alignItems="Center" class="lgBannerItem">
+                        <core:Icon src="sap-icon://cloud" class="lgBannerIcon" />
+                        <Text text="Hosted on BTP" class="lgBannerText" />
+                    </HBox>
+                    <Text text="·" class="lgBannerDot" />
+                    <HBox alignItems="Center" class="lgBannerItem">
+                        <core:Icon src="sap-icon://building" class="lgBannerIcon" />
+                        <Text text="Architected by" class="lgBannerText" />
+                        <Image src="/book/images/lemongrass-logo.png" height="1.5rem" class="lgBannerLogo" />
+                    </HBox>
+                </HBox>
+            </VBox>
+        </content>
+        
+        <footer>
+            <Bar>
+                <contentMiddle>
+                    <Text text="Booking ID: {/booking/bookingId}" class="bookingIdText" />
+                </contentMiddle>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

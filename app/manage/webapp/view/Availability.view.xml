@@ -1,0 +1,140 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    controllerName="lemongrass.booking.manage.controller.Availability">
+    <Page
+        id="availabilityPage"
+        title="Availability Settings"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        busy="{/loading}">
+        <content>
+            <!-- General Settings -->
+            <Panel headerText="General Settings" class="sapUiSmallMargin">
+                <form:SimpleForm
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    labelSpanL="4"
+                    labelSpanM="4"
+                    emptySpanL="4"
+                    emptySpanM="4"
+                    columnsL="1"
+                    columnsM="1">
+                    
+                    <Label text="Timezone" required="true" />
+                    <Select
+                        id="timezone"
+                        selectedKey="{/availability/timezone}"
+                        items="{/timezones}">
+                        <core:Item key="{key}" text="{text}" />
+                    </Select>
+                    
+                    <Label text="Slot Duration (minutes)" required="true" />
+                    <StepInput
+                        id="slotDuration"
+                        value="{/availability/slotDurationMins}"
+                        min="5"
+                        max="120"
+                        step="5" />
+                    
+                    <Label text="Buffer Between Meetings (minutes)" />
+                    <StepInput
+                        id="bufferMins"
+                        value="{/availability/bufferMins}"
+                        min="0"
+                        max="60"
+                        step="5" />
+                </form:SimpleForm>
+            </Panel>
+            
+            <!-- Event Date Range -->
+            <Panel headerText="Event Date Range" class="sapUiSmallMargin">
+                <form:SimpleForm
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    labelSpanL="4"
+                    labelSpanM="4"
+                    emptySpanL="4"
+                    emptySpanM="4"
+                    columnsL="1"
+                    columnsM="1">
+                    
+                    <Label text="Event Start Date" />
+                    <DatePicker
+                        id="eventStartDate"
+                        value="{/availability/eventStartDate}"
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="long"
+                        placeholder="Select start date" />
+                    
+                    <Label text="Event End Date" />
+                    <DatePicker
+                        id="eventEndDate"
+                        value="{/availability/eventEndDate}"
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="long"
+                        placeholder="Select end date" />
+                </form:SimpleForm>
+            </Panel>
+            
+            <!-- Weekly Hours -->
+            <Panel headerText="Weekly Working Hours" class="sapUiSmallMargin">
+                <Table
+                    id="weeklyHoursTable"
+                    items="{/weeklyWindows}">
+                    <columns>
+                        <Column width="120px">
+                            <Text text="Day" />
+                        </Column>
+                        <Column>
+                            <Text text="Start Time" />
+                        </Column>
+                        <Column>
+                            <Text text="End Time" />
+                        </Column>
+                        <Column width="100px">
+                            <Text text="Enabled" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{weekdayLabel}" />
+                                <TimePicker
+                                    value="{startTime}"
+                                    valueFormat="HH:mm"
+                                    displayFormat="HH:mm"
+                                    enabled="{enabled}" />
+                                <TimePicker
+                                    value="{endTime}"
+                                    valueFormat="HH:mm"
+                                    displayFormat="HH:mm"
+                                    enabled="{enabled}" />
+                                <Switch
+                                    state="{enabled}"
+                                    customTextOn="Yes"
+                                    customTextOff="No" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </Panel>
+        </content>
+        
+        <footer>
+            <Bar>
+                <contentRight>
+                    <Button
+                        text="Save"
+                        type="Emphasized"
+                        press="onSave"
+                        busy="{/saving}" />
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>
+

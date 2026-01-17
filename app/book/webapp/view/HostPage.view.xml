@@ -1,0 +1,200 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified"
+    xmlns:l="sap.ui.layout"
+    controllerName="lemongrass.booking.book.controller.HostPage">
+    <Page
+        id="hostPage"
+        title="Book a Meeting"
+        showNavButton="false"
+        busy="{/loading}">
+        <content>
+            <!-- Error Message -->
+            <MessageStrip
+                visible="{= !!${/error}}"
+                text="{/error}"
+                type="Error"
+                showIcon="true"
+                class="sapUiSmallMargin" />
+            
+            <!-- Host Profile Header -->
+            <Title
+                visible="{= !!${/host}}"
+                text="{/host/displayName} Meeting"
+                level="H2"
+                class="sapUiMediumMarginTop sapUiSmallMarginBottom sapUiSmallMarginBegin" />
+
+            <!-- Banner -->
+            <VBox 
+                visible="{= !!${/host}}"
+                alignItems="Center"
+                class="lgBanner sapUiSmallMargin">
+                <HBox justifyContent="Center" alignItems="Center" class="lgBannerRow">
+                    <core:Icon src="sap-icon://ai" class="lgBannerIcon" />
+                    <Text text="Made with AI" class="lgBannerText" />
+                    <Text text="•" class="lgBannerDot" />
+                    <core:Icon src="sap-icon://cloud" class="lgBannerIcon" />
+                    <Text text="Hosted on BTP" class="lgBannerText" />
+                    <Text text="•" class="lgBannerDot" />
+                    <Text text="Architected by" class="lgBannerText" />
+                    <Image src="images/lemongrass-logo.png" height="22px" class="lgBannerLogo" />
+                </HBox>
+            </VBox>
+
+            <!-- Main Content -->
+            <l:Grid
+                visible="{= !!${/host}}"
+                defaultSpan="L6 M12 S12"
+                class="sapUiSmallMargin">
+                
+                <!-- Calendar Section -->
+                <l:VerticalLayout width="100%">
+                    <Panel headerText="Select a Date" class="sapUiSmallMarginBottom">
+                        <unified:Calendar
+                            id="calendar"
+                            select="onDateSelect">
+                        </unified:Calendar>
+                    </Panel>
+                </l:VerticalLayout>
+
+                <!-- Slots Section -->
+                <l:VerticalLayout width="100%">
+                    <Panel 
+                        headerText="{= ${/selectedDate} ? 'Available Times for ' + ${/selectedDateFormatted} : 'Select a date to see available times'}"
+                        visible="{= !!${/host}}">
+                        
+                        <!-- Loading indicator -->
+                        <BusyIndicator
+                            visible="{/slotsLoading}"
+                            size="1rem"
+                            class="sapUiMediumMargin" />
+                        
+                        <!-- No slots message -->
+                        <MessageStrip
+                            visible="{= ${/selectedDate} &amp;&amp; !${/slotsLoading} &amp;&amp; ${/slots}.length === 0}"
+                            text="{= ${/slotsMessage} || 'No available times for this date'}"
+                            type="Information"
+                            showIcon="true"
+                            class="sapUiSmallMargin" />
+                        
+                        <!-- Slots List -->
+                        <List
+                            visible="{= ${/slots}.length > 0}"
+                            items="{/slots}"
+                            mode="SingleSelectMaster"
+                            selectionChange="onSlotSelect">
+                            <StandardListItem
+                                title="{startTime} - {endTime}"
+                                icon="sap-icon://time-entry-request"
+                                type="Active" />
+                        </List>
+                    </Panel>
+                </l:VerticalLayout>
+            </l:Grid>
+        </content>
+    </Page>
+
+    <!-- Booking Dialog -->
+    <Dialog
+        id="bookingDialog"
+        title="Book this slot"
+        contentWidth="450px"
+        beforeClose="onDialogBeforeClose">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <Label text="Selected Time" required="false" />
+                <Text text="{/selectedSlot/startTime} - {/selectedSlot/endTime} on {/selectedDateFormatted}" class="sapUiSmallMarginBottom" />
+                
+                <Label text="Your Name" required="true" />
+                <Input
+                    id="attendeeName"
+                    value="{/booking/attendeeName}"
+                    placeholder="Enter your full name"
+                    required="true"
+                    class="sapUiSmallMarginBottom" />
+                
+                <Label text="Email Address" required="true" />
+                <Input
+                    id="attendeeEmail"
+                    value="{/booking/attendeeEmail}"
+                    type="Email"
+                    placeholder="your.email@company.com"
+                    required="true"
+                    class="sapUiSmallMarginBottom" />
+                
+                <Label text="Company" />
+                <Input
+                    id="attendeeCompany"
+                    value="{/booking/attendeeCompany}"
+                    placeholder="Your company name"
+                    class="sapUiSmallMarginBottom" />
+                
+                <Label text="Job Title / Role" />
+                <Input
+                    id="attendeeJobTitle"
+                    value="{/booking/attendeeJobTitle}"
+                    placeholder="e.g., Solution Architect"
+                    class="sapUiSmallMarginBottom" />
+                
+                <Label text="Phone Number" />
+                <Input
+                    id="attendeePhone"
+                    value="{/booking/attendeePhone}"
+                    type="Tel"
+                    placeholder="+44 7700 900000"
+                    class="sapUiSmallMarginBottom" />
+                
+                <Label text="Areas of Interest (select all that apply)" class="sapUiSmallMarginTop" />
+                <VBox id="areasOfInterestBox" class="sapUiSmallMarginBottom">
+                    <CheckBox
+                        id="interestRISE"
+                        text="RISE Migration"
+                        selected="{/booking/interests/rise}" />
+                    <CheckBox
+                        id="interestBTP"
+                        text="BTP (Business Technology Platform)"
+                        selected="{/booking/interests/btp}" />
+                    <CheckBox
+                        id="interestData"
+                        text="Data &amp; Analytics"
+                        selected="{/booking/interests/data}" />
+                    <CheckBox
+                        id="interestAdvisory"
+                        text="Advisory Services"
+                        selected="{/booking/interests/advisory}" />
+                    <CheckBox
+                        id="interestCloud"
+                        text="SAP on AWS/Azure"
+                        selected="{/booking/interests/cloud}" />
+                    <CheckBox
+                        id="interestGeneral"
+                        text="General Discussion"
+                        selected="{/booking/interests/general}" />
+                </VBox>
+                
+                <Label text="Notes (Optional)" />
+                <TextArea
+                    id="attendeeNotes"
+                    value="{/booking/attendeeNotes}"
+                    placeholder="Any additional information..."
+                    rows="3"
+                    width="100%" />
+            </VBox>
+        </content>
+        <beginButton>
+            <Button
+                text="Book Now"
+                type="Emphasized"
+                press="onBookingConfirm"
+                busy="{/bookingInProgress}" />
+        </beginButton>
+        <endButton>
+            <Button
+                text="Cancel"
+                press="onBookingCancel" />
+        </endButton>
+    </Dialog>
+</mvc:View>
+

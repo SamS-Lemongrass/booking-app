@@ -1,0 +1,9 @@
+{
+  "watch": {
+    "ignore": [
+      "**/data/**",
+      "**/node_modules/**",
+      "**/*.log"
+    ]
+  }
+}

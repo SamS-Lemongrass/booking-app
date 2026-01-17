@@ -1,0 +1,9 @@
+{
+  "name": "booking-srv",
+  "version": "1.0.0",
+  "description": "CAP Service for Booking App",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  }
+}
