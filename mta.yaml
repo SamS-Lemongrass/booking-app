@@ -6,11 +6,18 @@ description: Lemongrass Event Booking Application
 parameters:
   enable-parallel-deployments: true
 
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production
+
 modules:
   # CAP Backend Service
-  - name: booking-srv
+  - name: booking-app-srv
     type: nodejs
-    path: srv
+    path: gen/srv
     parameters:
       buildpack: nodejs_buildpack
       memory: 256M
@@ -24,16 +31,15 @@ modules:
     requires:
       - name: booking-objectstore
 
-  # Application Router
-  - name: booking-app
+  # Application Router (with bundled UI)
+  - name: booking-app-router
     type: approuter.nodejs
-    path: approuter
+    path: app/router
     parameters:
       buildpack: nodejs_buildpack
       memory: 128M
       disk-quota: 256M
-    properties:
-      TENANT_HOST_PATTERN: "^(.*)-${default-uri}"
+      keep-existing-routes: true
     requires:
       - name: srv-api
         group: destinations
@@ -41,30 +47,44 @@ modules:
           name: srv-api
           url: ~{srv-url}
           forwardAuthToken: false
-
-  # Book UI (Static Files)
-  - name: booking-book-ui
-    type: html5
-    path: app/book/webapp
     build-parameters:
+      requires:
+        - name: booking-app-book
+          artifacts:
+            - "*"
+          target-path: webapp/book
+        - name: booking-app-manage
+          artifacts:
+            - "*"
+          target-path: webapp/manage
+
+  # Book UI
+  - name: booking-app-book
+    type: html5
+    path: app/book
+    build-parameters:
+      build-result: dist
       builder: custom
-      commands: []
+      commands:
+        - npm ci
+        - npm run build:standalone
       supported-platforms: []
 
-  # Manage UI (Static Files)  
-  - name: booking-manage-ui
+  # Manage UI
+  - name: booking-app-manage
     type: html5
-    path: app/manage/webapp
+    path: app/manage
     build-parameters:
+      build-result: dist
       builder: custom
-      commands: []
+      commands:
+        - npm ci
+        - npm run build:standalone
       supported-platforms: []
 
 resources:
-  # Object Store Service
+  # Object Store Service (existing)
   - name: booking-objectstore
-    type: objectstore
+    type: org.cloudfoundry.existing-service
     parameters:
-      service: objectstore
-      service-plan: s3-standard
-
+      service-name: object-store

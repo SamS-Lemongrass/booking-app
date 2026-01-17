@@ -28,7 +28,12 @@ default-*.json
 # MTA build
 mta_archives/
 *.mtar
+.booking-app_mta_build_tmp/
 
+# Build artifacts
+*.zip
+booking-html5-content/
+resources/
 # Temporary
 tmp/
 temp/
@@ -36,3 +41,5 @@ temp/
 # Runtime data (bookings, events stored at runtime)
 srv/data/
 
+app/router/webapp/book/
+app/router/webapp/manage/

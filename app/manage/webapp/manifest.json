@@ -13,7 +13,8 @@
         "uri": "/api/events/",
         "type": "JSON"
       }
-    }
+    },
+    "i18n": "i18n/i18n.properties"
   },
   "sap.ui": {
     "technology": "UI5",
@@ -84,6 +85,31 @@
           "pattern": "event/{slug}/booking/{bookingId}",
           "name": "eventBookingDetail",
           "target": "eventBookingDetail"
+        },
+        {
+          "pattern": "dashboard",
+          "name": "dashboard",
+          "target": "dashboard"
+        },
+        {
+          "pattern": "profile",
+          "name": "profile",
+          "target": "profile"
+        },
+        {
+          "pattern": "availability",
+          "name": "availability",
+          "target": "availability"
+        },
+        {
+          "pattern": "bookings",
+          "name": "bookings",
+          "target": "bookings"
+        },
+        {
+          "pattern": "booking/{bookingId}",
+          "name": "bookingDetail",
+          "target": "bookingDetail"
         }
       ],
       "targets": {
@@ -105,6 +131,26 @@
         },
         "eventBookingDetail": {
           "viewName": "EventBookingDetail",
+          "viewLevel": 3
+        },
+        "dashboard": {
+          "viewName": "Dashboard",
+          "viewLevel": 1
+        },
+        "profile": {
+          "viewName": "Profile",
+          "viewLevel": 2
+        },
+        "availability": {
+          "viewName": "Availability",
+          "viewLevel": 2
+        },
+        "bookings": {
+          "viewName": "Bookings",
+          "viewLevel": 2
+        },
+        "bookingDetail": {
+          "viewName": "BookingDetail",
           "viewLevel": 3
         }
       }

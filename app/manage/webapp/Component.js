@@ -33,32 +33,50 @@ sap.ui.define([
             var sPath = window.location.pathname;
             var oRouter = this.getRouter();
 
-            // Parse path for event-based routing
+            // Parse path for routing
+            // Event management routes:
             // /manage - events list
             // /manage/event/new - create event
             // /manage/event/{slug} - event dashboard
             // /manage/event/{slug}/edit - edit event
             // /manage/event/{slug}/bookings - event bookings
             // /manage/event/{slug}/booking/{bookingId} - booking detail
+            // Host management routes:
+            // /manage/dashboard - host dashboard
+            // /manage/profile - host profile
+            // /manage/availability - availability settings
+            // /manage/bookings - all bookings
+            // /manage/booking/{bookingId} - booking detail
 
             var editMatch = sPath.match(/^\/manage\/event\/([^\/]+)\/edit$/);
             var eventMatch = sPath.match(/^\/manage\/event\/([^\/]+)$/);
-            var bookingsMatch = sPath.match(/^\/manage\/event\/([^\/]+)\/bookings$/);
-            var bookingDetailMatch = sPath.match(/^\/manage\/event\/([^\/]+)\/booking\/([^\/]+)$/);
+            var eventBookingsMatch = sPath.match(/^\/manage\/event\/([^\/]+)\/bookings$/);
+            var eventBookingDetailMatch = sPath.match(/^\/manage\/event\/([^\/]+)\/booking\/([^\/]+)$/);
+            var hostBookingDetailMatch = sPath.match(/^\/manage\/booking\/([^\/]+)$/);
 
             if (sPath === "/manage/event/new") {
                 oRouter.navTo("newEvent", {}, true);
-            } else if (bookingDetailMatch) {
+            } else if (eventBookingDetailMatch) {
                 oRouter.navTo("eventBookingDetail", { 
-                    slug: bookingDetailMatch[1], 
-                    bookingId: bookingDetailMatch[2] 
+                    slug: eventBookingDetailMatch[1], 
+                    bookingId: eventBookingDetailMatch[2] 
                 }, true);
-            } else if (bookingsMatch) {
-                oRouter.navTo("eventBookings", { slug: bookingsMatch[1] }, true);
+            } else if (eventBookingsMatch) {
+                oRouter.navTo("eventBookings", { slug: eventBookingsMatch[1] }, true);
             } else if (editMatch) {
                 oRouter.navTo("editEvent", { slug: editMatch[1] }, true);
             } else if (eventMatch && eventMatch[1] !== "new") {
                 oRouter.navTo("eventDashboard", { slug: eventMatch[1] }, true);
+            } else if (sPath === "/manage/dashboard") {
+                oRouter.navTo("dashboard", {}, true);
+            } else if (sPath === "/manage/profile") {
+                oRouter.navTo("profile", {}, true);
+            } else if (sPath === "/manage/availability") {
+                oRouter.navTo("availability", {}, true);
+            } else if (sPath === "/manage/bookings") {
+                oRouter.navTo("bookings", {}, true);
+            } else if (hostBookingDetailMatch) {
+                oRouter.navTo("bookingDetail", { bookingId: hostBookingDetailMatch[1] }, true);
             } else if (sPath === "/manage" || sPath === "/manage/") {
                 oRouter.navTo("events", {}, true);
             }

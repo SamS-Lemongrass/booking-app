@@ -6,15 +6,16 @@
   "license": "ISC",
   "private": true,
   "dependencies": {
-    "@sap/cds": "^7",
-    "@sap/cds-dk": "^7",
+    "@sap/cds": "^9.6.3",
     "express": "^4",
-    "uuid": "^9",
+    "luxon": "^3",
     "nodemailer": "^6",
-    "luxon": "^3"
+    "uuid": "^9"
   },
   "devDependencies": {
-    "@sap/ux-specification": "*"
+    "@sap/cds-dk": "^9.6.1",
+    "@sap/ux-specification": "*",
+    "archiver": "^7.0.1"
   },
   "scripts": {
     "start": "cds-serve",
@@ -26,6 +27,9 @@
     "folders": {
       "srv": "srv",
       "app": "app"
+    },
+    "requires": {
+      "html5-repo": true
     }
   }
 }

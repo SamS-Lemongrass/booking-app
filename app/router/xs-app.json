@@ -1,55 +1,54 @@
 {
-  "welcomeFile": "/book/index.html",
+  "welcomeFile": "/manage/index.html",
   "authenticationMethod": "none",
   "routes": [
     {
       "source": "^/api/(.*)$",
-      "target": "$1",
+      "target": "/api/$1",
       "destination": "srv-api",
-      "authenticationType": "none"
-    },
-    {
-      "source": "^/book/confirm/(.*)$",
-      "target": "/index.html",
-      "localDir": "../app/book/webapp",
-      "authenticationType": "none"
-    },
-    {
-      "source": "^/book/(.*)$",
-      "target": "/$1",
-      "localDir": "../app/book/webapp",
       "authenticationType": "none"
     },
     {
       "source": "^/book$",
       "target": "/index.html",
-      "localDir": "../app/book/webapp",
+      "localDir": "webapp/book",
       "authenticationType": "none"
     },
     {
-      "source": "^/manage/([^/]+)/(.*)$",
+      "source": "^/book/(.*\\..+)$",
+      "target": "$1",
+      "localDir": "webapp/book",
+      "authenticationType": "none"
+    },
+    {
+      "source": "^/book/.*$",
       "target": "/index.html",
-      "localDir": "../app/manage/webapp",
-      "authenticationType": "none"
-    },
-    {
-      "source": "^/manage/(.*)$",
-      "target": "/$1",
-      "localDir": "../app/manage/webapp",
+      "localDir": "webapp/book",
       "authenticationType": "none"
     },
     {
       "source": "^/manage$",
       "target": "/index.html",
-      "localDir": "../app/manage/webapp",
+      "localDir": "webapp/manage",
+      "authenticationType": "none"
+    },
+    {
+      "source": "^/manage/(.*\\..+)$",
+      "target": "$1",
+      "localDir": "webapp/manage",
+      "authenticationType": "none"
+    },
+    {
+      "source": "^/manage/.*$",
+      "target": "/index.html",
+      "localDir": "webapp/manage",
       "authenticationType": "none"
     },
     {
       "source": "^/$",
       "target": "/index.html",
-      "localDir": "../app/book/webapp",
+      "localDir": "webapp/manage",
       "authenticationType": "none"
     }
   ]
 }
-
