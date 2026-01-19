@@ -25,6 +25,25 @@
                 <Text 
                     text="A confirmation has been sent to {/booking/attendee/email}" 
                     class="confirmSubtitle" />
+                
+                <!-- BTP Banner in confirmation -->
+                <HBox alignItems="Center" justifyContent="Center" wrap="Wrap" class="confirmBtpBanner sapUiSmallMarginTop">
+                    <HBox alignItems="Center" class="confirmBtpItem">
+                        <core:Icon src="sap-icon://ai" class="confirmBtpIcon" />
+                        <Text text="Made with AI" class="confirmBtpText" />
+                    </HBox>
+                    <Text text="·" class="confirmBtpDot" />
+                    <HBox alignItems="Center" class="confirmBtpItem">
+                        <core:Icon src="sap-icon://cloud" class="confirmBtpIcon" />
+                        <Text text="Hosted on BTP" class="confirmBtpText" />
+                    </HBox>
+                    <Text text="·" class="confirmBtpDot" />
+                    <HBox alignItems="Center" class="confirmBtpItem">
+                        <core:Icon src="sap-icon://building" class="confirmBtpIcon" />
+                        <Text text="Architected by" class="confirmBtpText" />
+                        <Image src="/book/images/lemongrass-logo.png" height="1.2rem" class="confirmBtpLogo" />
+                    </HBox>
+                </HBox>
             </VBox>
 
             <!-- Booking Details Card -->
@@ -78,6 +97,40 @@
                     class="calendarButton" />
                 <Text text="Download .ics file for your calendar" class="sapUiTinyMarginTop calendarHint" />
             </VBox>
+            
+            <!-- Lemongrass Services Promo -->
+            <VBox class="sapUiMediumMargin promoSection" visible="{= !!${/booking}}">
+                <Title text="Explore Lemongrass Services" level="H4" class="promoSectionTitle" />
+                <HBox justifyContent="Center" wrap="Wrap" class="promoBoxContainer">
+                    <!-- SAP BTP Services Box -->
+                    <VBox class="promoBox">
+                        <HBox alignItems="Center" class="promoBoxHeader">
+                            <core:Icon src="sap-icon://cloud" class="promoBoxIcon" />
+                            <Title text="SAP BTP Services" level="H5" class="promoBoxTitle" />
+                        </HBox>
+                        <Text text="Modernize your SAP ecosystem with SAP Business Technology Platform. Simplify complexity, empower innovation, and drive agility for your future-ready enterprise." class="promoBoxDesc" />
+                        <Link 
+                            text="Learn More" 
+                            href="https://lemongrasscloud.com/services/sapbtp/" 
+                            target="_blank"
+                            class="promoBoxLink" />
+                    </VBox>
+                    
+                    <!-- Clean Core AI Box -->
+                    <VBox class="promoBox">
+                        <HBox alignItems="Center" class="promoBoxHeader">
+                            <core:Icon src="sap-icon://ai" class="promoBoxIcon promoBoxIconAI" />
+                            <Title text="Clean Core AI" level="H5" class="promoBoxTitle" />
+                        </HBox>
+                        <Text text="Accelerate your path to a future-ready SAP environment. Use AI-powered automation to modernize and streamline your SAP Cloud ERP system." class="promoBoxDesc" />
+                        <Link 
+                            text="Discover Clean Core AI" 
+                            href="https://lemongrasscloud.com/services/cloud-strategy/clean-core-ai/#eng" 
+                            target="_blank"
+                            class="promoBoxLink" />
+                    </VBox>
+                </HBox>
+            </VBox>
 
             <!-- Error State -->
             <IllustratedMessage 
@@ -86,26 +139,12 @@
                 title="Booking Not Found"
                 description="{/error}" />
 
-            <!-- Lemongrass Banner -->
-            <VBox class="lgBanner sapUiSmallMargin" alignItems="Center" visible="{= !!${/booking}}">
-                <HBox alignItems="Center" justifyContent="Center" wrap="Wrap" class="lgBannerRow">
-                    <HBox alignItems="Center" class="lgBannerItem">
-                        <core:Icon src="sap-icon://ai" class="lgBannerIcon" />
-                        <Text text="Made with AI" class="lgBannerText" />
-                    </HBox>
-                    <Text text="·" class="lgBannerDot" />
-                    <HBox alignItems="Center" class="lgBannerItem">
-                        <core:Icon src="sap-icon://cloud" class="lgBannerIcon" />
-                        <Text text="Hosted on BTP" class="lgBannerText" />
-                    </HBox>
-                    <Text text="·" class="lgBannerDot" />
-                    <HBox alignItems="Center" class="lgBannerItem">
-                        <core:Icon src="sap-icon://building" class="lgBannerIcon" />
-                        <Text text="Architected by" class="lgBannerText" />
-                        <Image src="/book/images/lemongrass-logo.png" height="1.5rem" class="lgBannerLogo" />
-                    </HBox>
-                </HBox>
-            </VBox>
+            <!-- Privacy Links -->
+            <HBox justifyContent="Center" class="sapUiSmallMargin" visible="{= !!${/booking}}">
+                <Link text="Privacy Policy" href="/book/privacy" class="sapUiTinyMarginEnd" />
+                <Text text=" | " />
+                <Link text="Manage My Data" href="/book/data-rights" class="sapUiTinyMarginBegin" />
+            </HBox>
         </content>
         
         <footer>

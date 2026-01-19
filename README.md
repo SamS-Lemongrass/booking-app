@@ -126,6 +126,91 @@ export SMTP_PASS=your-password
 export SMTP_FROM=bookings@lemongrass.com
 ```
 
+## GDPR Compliance
+
+This application includes built-in GDPR compliance features:
+
+### Features
+
+- **Privacy Policy Page** (`/book/privacy`)
+  - Full privacy policy with data collection, processing, and retention details
+  - Version tracking for policy updates
+
+- **Consent Management**
+  - Mandatory privacy policy acceptance before booking
+  - Optional marketing consent checkbox
+  - Consent records stored with timestamps and policy versions
+
+- **Data Subject Rights** (`/book/data-rights`)
+  - **Right of Access**: Export all personal data as JSON
+  - **Right to Rectification**: Update personal information
+  - **Right to Erasure**: Request deletion of all data
+  - **Right to Withdraw Consent**: Withdraw marketing consent
+
+- **Data Retention**
+  - Configurable retention period (default: 365 days)
+  - Automated cleanup script for old data
+  - Past bookings are anonymized, future bookings are deleted
+
+### GDPR API Endpoints (`/api/gdpr/`)
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/getPrivacyPolicy` | GET | Get current policy version info |
+| `/requestDataExport` | POST | Export all data for an email |
+| `/requestDataDeletion` | POST | Delete/anonymize all data |
+| `/updateAttendeeInfo` | POST | Update personal information |
+| `/recordConsent` | POST | Record consent (auto on booking) |
+| `/getConsentStatus` | GET | Get consent records for email |
+| `/withdrawConsent` | POST | Withdraw specific consent type |
+
+### Running Data Retention Cleanup
+
+The cleanup script should be run periodically (e.g., daily via cron):
+
+```bash
+# Dry run - show what would be deleted
+node scripts/gdpr-data-retention.js --dry-run
+
+# Live run with default 365-day retention
+node scripts/gdpr-data-retention.js
+
+# Custom retention period
+node scripts/gdpr-data-retention.js --days=180
+```
+
+### Configuration
+
+Update these values in `srv/gdpr-service.js`:
+
+```javascript
+const PRIVACY_POLICY_VERSION = '1.0.0';
+const PRIVACY_POLICY_EFFECTIVE_DATE = '2026-01-19';
+const DATA_RETENTION_DAYS = 365;
+const GDPR_CONTACT_EMAIL = 'privacy@lemongrass.com';
+```
+
+### Consent Data Stored
+
+Each booking stores:
+```json
+{
+  "consent": {
+    "privacyPolicyAccepted": true,
+    "privacyPolicyVersion": "1.0.0",
+    "marketingConsent": false,
+    "consentTimestamp": "2026-01-19T10:30:00.000Z"
+  }
+}
+```
+
+### Audit Trail
+
+All GDPR actions are logged:
+- `gdpr/consents/{email}/` - Consent records
+- `gdpr/deletion-requests/` - Deletion request audit logs
+- `gdpr/audit-logs/` - Data retention cleanup logs
+
 ## Local Development
 
 ### Running with Approuter

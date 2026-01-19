@@ -99,7 +99,8 @@ module.exports = function (srv) {
       endDate: event.endDate,
       timezone: event.timezone || 'Europe/London',
       slotDurationMins: event.slotDurationMins || 15,
-      dailyWindows: event.dailyWindows || [{ startTime: '09:00', endTime: '17:00' }]
+      dailyWindows: event.dailyWindows || [{ startTime: '09:00', endTime: '17:00' }],
+      dateWindows: event.dateWindows || []
     };
 
     await storage.saveEvent(event.slug, eventConfig);
@@ -133,7 +134,8 @@ module.exports = function (srv) {
       endDate: event.endDate || existing.endDate,
       timezone: event.timezone || existing.timezone,
       slotDurationMins: event.slotDurationMins || existing.slotDurationMins,
-      dailyWindows: event.dailyWindows || existing.dailyWindows
+      dailyWindows: event.dailyWindows || existing.dailyWindows,
+      dateWindows: event.dateWindows ?? existing.dateWindows ?? []
     };
 
     await storage.saveEvent(slug, updatedConfig);

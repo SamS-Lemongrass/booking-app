@@ -10,6 +10,12 @@ service EventManagementService @(path: '/api/events') {
     endTime: String;
   }
 
+  // Per-date availability windows
+  type DateWindows {
+    date: Date;
+    windows: array of TimeWindow;
+  }
+
   type EventConfig {
     slug: String;
     name: String;
@@ -18,7 +24,8 @@ service EventManagementService @(path: '/api/events') {
     endDate: Date;
     timezone: String;
     slotDurationMins: Integer;
-    dailyWindows: array of TimeWindow;
+    dailyWindows: array of TimeWindow;      // Default windows for all dates
+    dateWindows: array of DateWindows;       // Per-date specific windows (overrides dailyWindows)
   }
 
   type EventSummary {

@@ -47,11 +47,20 @@ service PublicBookingService @(path: '/api/public') {
     notes: String;
   }
 
-  // Booking request
+  // Consent info for GDPR compliance
+  type ConsentInfo {
+    privacyPolicyAccepted: Boolean not null;
+    privacyPolicyVersion: String;
+    marketingConsent: Boolean;
+    consentTimestamp: Timestamp;
+  }
+
+  // Booking request with consent
   type BookingRequest {
     date: Date not null;
     startTime: String not null;
     attendee: Attendee not null;
+    consent: ConsentInfo;
   }
 
   // Booking confirmation

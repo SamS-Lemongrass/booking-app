@@ -1,0 +1,187 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    controllerName="lemongrass.booking.book.controller.DataRights">
+    <Page
+        id="dataRightsPage"
+        title="Manage Your Data"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        backgroundDesign="Solid"
+        busy="{/loading}">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <!-- Header -->
+                <VBox class="sapUiMediumMarginBottom">
+                    <Title text="Your Data Rights" level="H1" />
+                    <Text text="Under GDPR, you have the right to access, export, correct, or delete your personal data." wrapping="true" class="sapUiTinyMarginTop" />
+                </VBox>
+
+                <!-- Email Input -->
+                <Panel headerText="Verify Your Identity" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="Enter the email address you used when making your booking:" wrapping="true" />
+                        <Input
+                            id="emailInput"
+                            value="{/email}"
+                            placeholder="your@email.com"
+                            type="Email"
+                            width="100%"
+                            maxWidth="400px"
+                            class="sapUiSmallMarginTop" />
+                    </VBox>
+                </Panel>
+
+                <!-- Data Export Section -->
+                <Panel headerText="Export Your Data" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="Download a copy of all personal data we hold about you." wrapping="true" />
+                        <Text text="This includes your booking history, personal details, and consent records." wrapping="true" class="sapUiTinyMarginTop dataRightsHint" />
+                        <Button
+                            text="Export My Data"
+                            icon="sap-icon://download"
+                            type="Default"
+                            press="onExportData"
+                            class="sapUiSmallMarginTop" />
+                    </VBox>
+                </Panel>
+
+                <!-- Data Correction Section -->
+                <Panel headerText="Correct Your Data" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="If any of your information is incorrect, you can update it here." wrapping="true" />
+                        <Text text="Enter a booking ID to update your details for that booking." wrapping="true" class="sapUiTinyMarginTop dataRightsHint" />
+                        
+                        <l:Grid defaultSpan="L12 M12 S12" class="sapUiSmallMarginTop">
+                            <l:content>
+                                <Input
+                                    id="bookingIdInput"
+                                    value="{/correction/bookingId}"
+                                    placeholder="Booking ID"
+                                    width="100%"
+                                    class="sapUiTinyMarginBottom" />
+                                <Input
+                                    value="{/correction/name}"
+                                    placeholder="Full Name"
+                                    width="100%"
+                                    class="sapUiTinyMarginBottom" />
+                                <Input
+                                    value="{/correction/company}"
+                                    placeholder="Company"
+                                    width="100%"
+                                    class="sapUiTinyMarginBottom" />
+                                <Input
+                                    value="{/correction/jobTitle}"
+                                    placeholder="Job Title"
+                                    width="100%"
+                                    class="sapUiTinyMarginBottom" />
+                                <Input
+                                    value="{/correction/phone}"
+                                    placeholder="Phone Number"
+                                    type="Tel"
+                                    width="100%"
+                                    class="sapUiTinyMarginBottom" />
+                            </l:content>
+                        </l:Grid>
+                        
+                        <Button
+                            text="Update My Information"
+                            icon="sap-icon://edit"
+                            type="Default"
+                            press="onUpdateData"
+                            class="sapUiSmallMarginTop" />
+                    </VBox>
+                </Panel>
+
+                <!-- Withdraw Consent Section -->
+                <Panel headerText="Withdraw Marketing Consent" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="If you previously opted in to marketing communications, you can withdraw your consent here." wrapping="true" />
+                        <Text text="This will not affect your existing bookings." wrapping="true" class="sapUiTinyMarginTop dataRightsHint" />
+                        <Button
+                            text="Withdraw Marketing Consent"
+                            icon="sap-icon://decline"
+                            type="Default"
+                            press="onWithdrawConsent"
+                            class="sapUiSmallMarginTop" />
+                    </VBox>
+                </Panel>
+
+                <!-- Data Deletion Section -->
+                <Panel headerText="Delete Your Data" class="sapUiSmallMarginBottom dataRightsDanger">
+                    <VBox class="sapUiSmallMargin">
+                        <MessageStrip
+                            text="Warning: This action cannot be undone. All your personal data will be permanently deleted."
+                            type="Warning"
+                            showIcon="true"
+                            class="sapUiSmallMarginBottom" />
+                        <Text text="Request deletion of all personal data we hold about you." wrapping="true" />
+                        <Text text="For past bookings, your data will be anonymized. Future bookings will be cancelled and deleted." wrapping="true" class="sapUiTinyMarginTop dataRightsHint" />
+                        
+                        <Input
+                            id="deletionReasonInput"
+                            value="{/deletion/reason}"
+                            placeholder="Reason for deletion (optional)"
+                            width="100%"
+                            maxWidth="400px"
+                            class="sapUiSmallMarginTop" />
+                        
+                        <Button
+                            text="Delete All My Data"
+                            icon="sap-icon://delete"
+                            type="Reject"
+                            press="onDeleteData"
+                            class="sapUiSmallMarginTop" />
+                    </VBox>
+                </Panel>
+
+                <!-- Export Results -->
+                <Panel 
+                    id="exportResultsPanel"
+                    headerText="Your Data Export"
+                    visible="{= !!${/exportData}}"
+                    class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="Export generated on: {/exportData/exportedAt}" class="sapUiSmallMarginBottom" />
+                        
+                        <Title text="Personal Information" level="H5" class="sapUiSmallMarginTop" />
+                        <VBox class="sapUiSmallMarginBegin">
+                            <Text text="Name: {/exportData/personalData/name}" />
+                            <Text text="Email: {/exportData/personalData/email}" />
+                            <Text text="Company: {/exportData/personalData/company}" />
+                            <Text text="Job Title: {/exportData/personalData/jobTitle}" />
+                            <Text text="Phone: {/exportData/personalData/phone}" />
+                        </VBox>
+                        
+                        <Title text="Bookings ({/exportData/bookingCount})" level="H5" class="sapUiSmallMarginTop" />
+                        <List
+                            items="{/exportData/bookings}"
+                            noDataText="No bookings found">
+                            <StandardListItem
+                                title="{eventName}"
+                                description="{date} at {startTime}"
+                                info="{status}"
+                                infoState="{= ${status} === 'CONFIRMED' ? 'Success' : 'Warning'}" />
+                        </List>
+                        
+                        <Button
+                            text="Download as JSON"
+                            icon="sap-icon://download"
+                            press="onDownloadExport"
+                            class="sapUiSmallMarginTop" />
+                    </VBox>
+                </Panel>
+
+                <!-- Contact Info -->
+                <Panel headerText="Need Help?" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="If you need assistance with your data rights request, please contact us:" wrapping="true" />
+                        <Link text="privacy@lemongrass.com" href="mailto:privacy@lemongrass.com" class="sapUiSmallMarginTop" />
+                    </VBox>
+                </Panel>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

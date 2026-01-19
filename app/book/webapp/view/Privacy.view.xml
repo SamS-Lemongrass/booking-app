@@ -1,0 +1,169 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="lemongrass.booking.book.controller.Privacy">
+    <Page
+        id="privacyPage"
+        title="Privacy Policy"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        backgroundDesign="Solid">
+        <content>
+            <VBox class="sapUiMediumMargin privacyContent">
+                <!-- Header -->
+                <Title text="Privacy Policy" level="H1" class="sapUiMediumMarginBottom" />
+                <Text text="Effective Date: {/policy/effectiveDate} | Version: {/policy/version}" class="policyMeta sapUiSmallMarginBottom" />
+
+                <!-- Introduction -->
+                <Panel headerText="1. Introduction" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="Lemongrass Consulting ('we', 'us', 'our') is committed to protecting your privacy and ensuring the security of your personal data. This Privacy Policy explains how we collect, use, store, and protect your information when you use our booking system." wrapping="true" />
+                        <Text text="This policy complies with the General Data Protection Regulation (GDPR) and other applicable data protection laws." wrapping="true" class="sapUiTinyMarginTop" />
+                    </VBox>
+                </Panel>
+
+                <!-- Data Controller -->
+                <Panel headerText="2. Data Controller" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="The data controller responsible for your personal data is:" wrapping="true" />
+                        <VBox class="sapUiSmallMarginTop">
+                            <Text text="Lemongrass Consulting" class="policyBold" />
+                            <Text text="Email: {/policy/contactEmail}" />
+                        </VBox>
+                    </VBox>
+                </Panel>
+
+                <!-- Data We Collect -->
+                <Panel headerText="3. Personal Data We Collect" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="When you make a booking, we collect the following personal data:" wrapping="true" />
+                        <VBox class="sapUiSmallMarginTop sapUiSmallMarginBegin">
+                            <Text text="• Full name (required)" />
+                            <Text text="• Email address (required)" />
+                            <Text text="• Company name (optional)" />
+                            <Text text="• Job title (optional)" />
+                            <Text text="• Phone number (optional)" />
+                            <Text text="• Areas of interest (optional)" />
+                            <Text text="• Any notes you provide (optional)" />
+                        </VBox>
+                        <Text text="We also automatically collect:" wrapping="true" class="sapUiSmallMarginTop" />
+                        <VBox class="sapUiSmallMarginTop sapUiSmallMarginBegin">
+                            <Text text="• Booking date and time preferences" />
+                            <Text text="• Consent records and timestamps" />
+                            <Text text="• Technical information (for security purposes)" />
+                        </VBox>
+                    </VBox>
+                </Panel>
+
+                <!-- Legal Basis -->
+                <Panel headerText="4. Legal Basis for Processing" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="We process your personal data on the following legal bases:" wrapping="true" />
+                        <VBox class="sapUiSmallMarginTop sapUiSmallMarginBegin">
+                            <Text text="• Contract Performance: To process and manage your booking" wrapping="true" />
+                            <Text text="• Consent: For marketing communications (where you have opted in)" wrapping="true" />
+                            <Text text="• Legitimate Interest: For system security and service improvement" wrapping="true" />
+                        </VBox>
+                    </VBox>
+                </Panel>
+
+                <!-- How We Use Data -->
+                <Panel headerText="5. How We Use Your Data" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="We use your personal data to:" wrapping="true" />
+                        <VBox class="sapUiSmallMarginTop sapUiSmallMarginBegin">
+                            <Text text="• Process and confirm your booking" />
+                            <Text text="• Send booking confirmations and calendar invitations" />
+                            <Text text="• Send booking reminders and updates" />
+                            <Text text="• Communicate changes or cancellations" />
+                            <Text text="• Respond to your inquiries" />
+                            <Text text="• Send marketing communications (only with your consent)" />
+                            <Text text="• Improve our services" />
+                        </VBox>
+                    </VBox>
+                </Panel>
+
+                <!-- Data Sharing -->
+                <Panel headerText="6. Data Sharing" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="We may share your data with:" wrapping="true" />
+                        <VBox class="sapUiSmallMarginTop sapUiSmallMarginBegin">
+                            <Text text="• Our staff members who will be meeting with you" wrapping="true" />
+                            <Text text="• Email service providers (for sending confirmations)" wrapping="true" />
+                            <Text text="• Cloud hosting providers (SAP Business Technology Platform)" wrapping="true" />
+                        </VBox>
+                        <Text text="We do not sell your personal data to third parties." wrapping="true" class="sapUiSmallMarginTop policyBold" />
+                    </VBox>
+                </Panel>
+
+                <!-- Data Retention -->
+                <Panel headerText="7. Data Retention" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="We retain your booking data for {/policy/dataRetentionDays} days after the event date. After this period, your data will be automatically deleted or anonymized." wrapping="true" />
+                        <Text text="You can request earlier deletion at any time (see Your Rights below)." wrapping="true" class="sapUiTinyMarginTop" />
+                    </VBox>
+                </Panel>
+
+                <!-- Your Rights -->
+                <Panel headerText="8. Your Rights Under GDPR" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="You have the following rights regarding your personal data:" wrapping="true" />
+                        <VBox class="sapUiSmallMarginTop sapUiSmallMarginBegin">
+                            <Text text="• Right of Access: Request a copy of your personal data" wrapping="true" />
+                            <Text text="• Right to Rectification: Request correction of inaccurate data" wrapping="true" />
+                            <Text text="• Right to Erasure: Request deletion of your personal data" wrapping="true" />
+                            <Text text="• Right to Portability: Receive your data in a machine-readable format" wrapping="true" />
+                            <Text text="• Right to Withdraw Consent: Withdraw marketing consent at any time" wrapping="true" />
+                            <Text text="• Right to Object: Object to processing based on legitimate interest" wrapping="true" />
+                            <Text text="• Right to Lodge a Complaint: Contact your local data protection authority" wrapping="true" />
+                        </VBox>
+                        <Text text="To exercise any of these rights, please visit our Data Rights page or contact us at {/policy/contactEmail}" wrapping="true" class="sapUiSmallMarginTop" />
+                        <Button 
+                            text="Manage My Data"
+                            type="Emphasized"
+                            press="onManageData"
+                            class="sapUiSmallMarginTop" />
+                    </VBox>
+                </Panel>
+
+                <!-- Security -->
+                <Panel headerText="9. Data Security" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="We implement appropriate technical and organizational measures to protect your personal data, including:" wrapping="true" />
+                        <VBox class="sapUiSmallMarginTop sapUiSmallMarginBegin">
+                            <Text text="• Encryption of data in transit (HTTPS/TLS)" />
+                            <Text text="• Encryption of data at rest" />
+                            <Text text="• Access controls and authentication" />
+                            <Text text="• Regular security assessments" />
+                        </VBox>
+                    </VBox>
+                </Panel>
+
+                <!-- Cookies -->
+                <Panel headerText="10. Cookies" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="This booking system uses only essential cookies required for the application to function. We do not use tracking or advertising cookies." wrapping="true" />
+                    </VBox>
+                </Panel>
+
+                <!-- Contact -->
+                <Panel headerText="11. Contact Us" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="If you have any questions about this Privacy Policy or our data practices, please contact us:" wrapping="true" />
+                        <VBox class="sapUiSmallMarginTop">
+                            <Text text="Email: {/policy/contactEmail}" />
+                        </VBox>
+                    </VBox>
+                </Panel>
+
+                <!-- Updates -->
+                <Panel headerText="12. Changes to This Policy" class="sapUiSmallMarginBottom">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="We may update this Privacy Policy from time to time. The current version will always be available on this page with the effective date shown at the top." wrapping="true" />
+                    </VBox>
+                </Panel>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

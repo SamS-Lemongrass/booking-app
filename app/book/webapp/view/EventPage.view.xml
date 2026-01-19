@@ -145,6 +145,36 @@
                     <core:Item key="ADVISORY" text="Advisory" />
                     <core:Item key="MANAGED" text="Managed Services" />
                 </MultiComboBox>
+
+                <!-- GDPR Consent Section -->
+                <VBox class="sapUiSmallMarginTop consentSection">
+                    <HBox alignItems="Start" class="sapUiTinyMarginBottom">
+                        <CheckBox
+                            id="privacyConsentCheck"
+                            selected="{/consent/privacyPolicyAccepted}"
+                            class="sapUiTinyMarginEnd" />
+                        <VBox>
+                            <FormattedText
+                                htmlText="I have read and accept the &lt;a href='/book/privacy' target='_blank'&gt;Privacy Policy&lt;/a&gt; *"
+                                class="consentText" />
+                            <Text 
+                                text="We will process your data to manage your booking and send confirmation emails."
+                                class="consentHint" />
+                        </VBox>
+                    </HBox>
+                    <HBox alignItems="Start">
+                        <CheckBox
+                            id="marketingConsentCheck"
+                            selected="{/consent/marketingConsent}"
+                            class="sapUiTinyMarginEnd" />
+                        <VBox>
+                            <Text text="I agree to receive marketing communications" class="consentText" />
+                            <Text 
+                                text="Optional - You can unsubscribe at any time."
+                                class="consentHint" />
+                        </VBox>
+                    </HBox>
+                </VBox>
             </VBox>
         </content>
         <beginButton>
@@ -154,7 +184,7 @@
         </beginButton>
         <endButton>
             <Button
-                text="Confirm"
+                text="Confirm Booking"
                 type="Emphasized"
                 press="onConfirmBooking" />
         </endButton>

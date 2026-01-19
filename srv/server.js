@@ -16,11 +16,26 @@ cds.on('bootstrap', (app) => {
   // Serve book app - static files
   app.use('/book', express.static(bookAppPath, { index: false }));
   
+  // GDPR pages - must be before :eventSlug catch-all
+  app.get('/book/privacy', (req, res) => {
+    res.sendFile(path.join(bookAppPath, 'index.html'));
+  });
+  app.get('/book/data-rights', (req, res) => {
+    res.sendFile(path.join(bookAppPath, 'index.html'));
+  });
+
   // Book app SPA routes: /book/{eventSlug} and /book/{eventSlug}/confirm/{bookingId}
   app.get('/book/:eventSlug', (req, res) => {
     res.sendFile(path.join(bookAppPath, 'index.html'));
   });
   app.get('/book/:eventSlug/confirm/:bookingId', (req, res) => {
+    res.sendFile(path.join(bookAppPath, 'index.html'));
+  });
+  // Event-specific GDPR pages
+  app.get('/book/:eventSlug/privacy', (req, res) => {
+    res.sendFile(path.join(bookAppPath, 'index.html'));
+  });
+  app.get('/book/:eventSlug/data-rights', (req, res) => {
     res.sendFile(path.join(bookAppPath, 'index.html'));
   });
 

@@ -50,6 +50,10 @@ sap.ui.define([
                 phone: "",
                 areasOfInterest: []
             });
+            oModel.setProperty("/consent", {
+                privacyPolicyAccepted: false,
+                marketingConsent: false
+            });
 
             var that = this;
             
@@ -196,6 +200,7 @@ sap.ui.define([
             var oModel = this.getView().getModel();
             var oAttendee = oModel.getProperty("/attendee");
             var oSlot = oModel.getProperty("/selectedSlot");
+            var oConsent = oModel.getProperty("/consent");
 
             if (!oAttendee.name || !oAttendee.name.trim()) {
                 MessageToast.show("Please enter your name");
@@ -208,6 +213,12 @@ sap.ui.define([
             var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(oAttendee.email)) {
                 MessageToast.show("Please enter a valid email address");
+                return;
+            }
+
+            // GDPR: Validate privacy policy consent
+            if (!oConsent || !oConsent.privacyPolicyAccepted) {
+                MessageToast.show("Please accept the privacy policy to continue");
                 return;
             }
 
@@ -226,6 +237,13 @@ sap.ui.define([
                         jobTitle: oAttendee.jobTitle ? oAttendee.jobTitle.trim() : null,
                         phone: oAttendee.phone ? oAttendee.phone.trim() : null,
                         areasOfInterest: oAttendee.areasOfInterest || []
+                    },
+                    // GDPR consent data
+                    consent: {
+                        privacyPolicyAccepted: oConsent.privacyPolicyAccepted,
+                        privacyPolicyVersion: "1.0.0",
+                        marketingConsent: oConsent.marketingConsent || false,
+                        consentTimestamp: new Date().toISOString()
                     }
                 }
             };

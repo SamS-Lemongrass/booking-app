@@ -75,56 +75,111 @@
                 <!-- Time Settings -->
                 <Panel headerText="Booking Slots" class="sapUiSmallMarginTop">
                     <VBox class="sapUiSmallMargin">
-                        <Label text="Slot Duration" />
-                        <Select
-                            id="durationSelect"
-                            selectedKey="{/event/slotDurationMins}"
-                            width="150px">
-                            <core:Item key="10" text="10 minutes" />
-                            <core:Item key="15" text="15 minutes" />
-                            <core:Item key="20" text="20 minutes" />
-                            <core:Item key="30" text="30 minutes" />
-                            <core:Item key="45" text="45 minutes" />
-                            <core:Item key="60" text="60 minutes" />
-                        </Select>
-                        
-                        <Label text="Daily Availability" class="sapUiMediumMarginTop" />
-                        <Text text="Times when bookings are available each day" class="sapUiTinyMarginBottom" />
-                        
-                        <HBox alignItems="End" class="sapUiTinyMarginTop">
-                            <VBox class="sapUiTinyMarginEnd">
-                                <Label text="Start Time" />
-                                <TimePicker
-                                    id="windowStartTime"
-                                    value="{/event/dailyWindows/0/startTime}"
-                                    valueFormat="HH:mm"
-                                    displayFormat="HH:mm"
-                                    width="100px" />
+                        <HBox alignItems="Center" justifyContent="SpaceBetween">
+                            <VBox>
+                                <Label text="Slot Duration" />
+                                <Select
+                                    id="durationSelect"
+                                    selectedKey="{/event/slotDurationMins}"
+                                    width="150px">
+                                    <core:Item key="10" text="10 minutes" />
+                                    <core:Item key="15" text="15 minutes" />
+                                    <core:Item key="20" text="20 minutes" />
+                                    <core:Item key="30" text="30 minutes" />
+                                    <core:Item key="45" text="45 minutes" />
+                                    <core:Item key="60" text="60 minutes" />
+                                </Select>
                             </VBox>
                             <VBox>
-                                <Label text="End Time" />
-                                <TimePicker
-                                    id="windowEndTime"
-                                    value="{/event/dailyWindows/0/endTime}"
-                                    valueFormat="HH:mm"
-                                    displayFormat="HH:mm"
-                                    width="100px" />
+                                <Label text="Timezone" />
+                                <Select
+                                    id="timezoneSelect"
+                                    selectedKey="{/event/timezone}"
+                                    width="250px">
+                                    <core:Item key="Europe/London" text="Europe/London (GMT)" />
+                                    <core:Item key="Europe/Paris" text="Europe/Paris (CET)" />
+                                    <core:Item key="America/New_York" text="America/New_York (EST)" />
+                                    <core:Item key="America/Chicago" text="America/Chicago (CST)" />
+                                    <core:Item key="America/Los_Angeles" text="America/Los_Angeles (PST)" />
+                                    <core:Item key="Asia/Singapore" text="Asia/Singapore (SGT)" />
+                                    <core:Item key="Australia/Sydney" text="Australia/Sydney (AEDT)" />
+                                </Select>
                             </VBox>
                         </HBox>
+                    </VBox>
+                </Panel>
+                
+                <!-- Per-Date Availability Windows -->
+                <Panel headerText="Availability Windows" class="sapUiSmallMarginTop">
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title text="Availability Windows" />
+                            <ToolbarSpacer />
+                            <Button
+                                text="Generate Dates"
+                                icon="sap-icon://date-time"
+                                press="onGenerateDateWindows"
+                                visible="{= !!${/event/startDate} &amp;&amp; !!${/event/endDate}}" />
+                        </Toolbar>
+                    </headerToolbar>
+                    <VBox class="sapUiSmallMargin">
+                        <MessageStrip
+                            text="Set start and end dates above, then click 'Generate Dates' to configure availability for each day."
+                            type="Information"
+                            showIcon="true"
+                            visible="{= !${/dateWindowsList} || ${/dateWindowsList}.length === 0}" />
                         
-                        <Label text="Timezone" class="sapUiMediumMarginTop" />
-                        <Select
-                            id="timezoneSelect"
-                            selectedKey="{/event/timezone}"
-                            width="250px">
-                            <core:Item key="Europe/London" text="Europe/London (GMT)" />
-                            <core:Item key="Europe/Paris" text="Europe/Paris (CET)" />
-                            <core:Item key="America/New_York" text="America/New_York (EST)" />
-                            <core:Item key="America/Chicago" text="America/Chicago (CST)" />
-                            <core:Item key="America/Los_Angeles" text="America/Los_Angeles (PST)" />
-                            <core:Item key="Asia/Singapore" text="Asia/Singapore (SGT)" />
-                            <core:Item key="Australia/Sydney" text="Australia/Sydney (AEDT)" />
-                        </Select>
+                        <List
+                            id="dateWindowsList"
+                            items="{/dateWindowsList}"
+                            visible="{= ${/dateWindowsList} &amp;&amp; ${/dateWindowsList}.length > 0}">
+                            <CustomListItem>
+                                <VBox class="sapUiSmallMargin">
+                                    <HBox alignItems="Center" justifyContent="SpaceBetween">
+                                        <Title text="{dateLabel}" level="H5" />
+                                        <HBox>
+                                            <Button
+                                                icon="sap-icon://copy"
+                                                tooltip="Copy windows to all dates"
+                                                press="onCopyToAllDates"
+                                                type="Transparent" />
+                                        </HBox>
+                                    </HBox>
+                                    
+                                    <!-- Time Windows for this date -->
+                                    <VBox class="sapUiTinyMarginTop">
+                                        <HBox items="{windows}" wrap="Wrap">
+                                            <HBox alignItems="Center" class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+                                                <TimePicker
+                                                    value="{startTime}"
+                                                    valueFormat="HH:mm"
+                                                    displayFormat="HH:mm"
+                                                    width="90px"
+                                                    change="onWindowTimeChange" />
+                                                <Text text=" - " class="sapUiTinyMarginBeginEnd" />
+                                                <TimePicker
+                                                    value="{endTime}"
+                                                    valueFormat="HH:mm"
+                                                    displayFormat="HH:mm"
+                                                    width="90px"
+                                                    change="onWindowTimeChange" />
+                                                <Button
+                                                    icon="sap-icon://decline"
+                                                    type="Transparent"
+                                                    press="onRemoveWindow"
+                                                    tooltip="Remove window" />
+                                            </HBox>
+                                        </HBox>
+                                        <Button
+                                            text="Add Window"
+                                            icon="sap-icon://add"
+                                            type="Transparent"
+                                            press="onAddWindow"
+                                            class="sapUiTinyMarginTop" />
+                                    </VBox>
+                                </VBox>
+                            </CustomListItem>
+                        </List>
                     </VBox>
                 </Panel>
                 

@@ -70,6 +70,16 @@
           "pattern": "host",
           "name": "host",
           "target": "host"
+        },
+        {
+          "pattern": "privacy",
+          "name": "privacy",
+          "target": "privacy"
+        },
+        {
+          "pattern": "data-rights",
+          "name": "dataRights",
+          "target": "dataRights"
         }
       ],
       "targets": {
@@ -84,6 +94,14 @@
         "host": {
           "viewName": "HostPage",
           "viewLevel": 1
+        },
+        "privacy": {
+          "viewName": "Privacy",
+          "viewLevel": 1
+        },
+        "dataRights": {
+          "viewName": "DataRights",
+          "viewLevel": 2
         }
       }
     },

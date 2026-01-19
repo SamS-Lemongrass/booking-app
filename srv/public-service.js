@@ -110,10 +110,16 @@ module.exports = function (srv) {
       return;
     }
 
-    const { date, startTime, attendee } = booking;
+    const { date, startTime, attendee, consent } = booking;
 
     if (!date || !startTime || !attendee?.name || !attendee?.email) {
       req.error(400, 'Missing required fields: date, startTime, attendee.name, attendee.email');
+      return;
+    }
+
+    // GDPR: Require privacy policy acceptance
+    if (!consent?.privacyPolicyAccepted) {
+      req.error(400, 'You must accept the privacy policy to make a booking');
       return;
     }
 
@@ -140,6 +146,10 @@ module.exports = function (srv) {
     }
 
     const bookingId = uuidv4();
+    const now = new Date().toISOString();
+
+    // Get privacy policy version
+    const PRIVACY_POLICY_VERSION = '1.0.0';
 
     const bookingRecord = {
       bookingId,
@@ -157,11 +167,46 @@ module.exports = function (srv) {
         areasOfInterest: attendee.areasOfInterest || [],
         notes: attendee.notes || null
       },
+      // GDPR consent tracking
+      consent: {
+        privacyPolicyAccepted: true,
+        privacyPolicyVersion: consent.privacyPolicyVersion || PRIVACY_POLICY_VERSION,
+        marketingConsent: consent.marketingConsent || false,
+        consentTimestamp: now
+      },
       status: 'CONFIRMED',
-      createdAt: new Date().toISOString()
+      createdAt: now
     };
 
     await storage.saveEventBooking(eventSlug, bookingRecord);
+
+    // Record consent in GDPR audit log
+    try {
+      const emailKey = attendee.email.toLowerCase().replace(/[^a-z0-9]/gi, '_');
+      await storage.writeJSON(`gdpr/consents/${emailKey}/${bookingId}-booking.json`, {
+        id: bookingId + '-booking',
+        email: attendee.email.toLowerCase(),
+        consentType: 'booking',
+        consentGiven: true,
+        consentVersion: PRIVACY_POLICY_VERSION,
+        timestamp: now,
+        bookingId: bookingId
+      });
+
+      if (consent.marketingConsent) {
+        await storage.writeJSON(`gdpr/consents/${emailKey}/${bookingId}-marketing.json`, {
+          id: bookingId + '-marketing',
+          email: attendee.email.toLowerCase(),
+          consentType: 'marketing',
+          consentGiven: true,
+          consentVersion: PRIVACY_POLICY_VERSION,
+          timestamp: now,
+          bookingId: bookingId
+        });
+      }
+    } catch (consentError) {
+      console.warn('Failed to record consent audit log:', consentError.message);
+    }
 
     // Try to send confirmation email
     try {
@@ -248,7 +293,21 @@ module.exports = function (srv) {
   async function generateDaySlots(event, dateStr) {
     const slots = [];
     const slotDuration = event.slotDurationMins || 15;
-    const windows = event.dailyWindows || [{ startTime: '09:00', endTime: '17:00' }];
+    
+    // Check for date-specific windows first, fall back to dailyWindows
+    let windows = null;
+    
+    if (event.dateWindows && Array.isArray(event.dateWindows)) {
+      const dateConfig = event.dateWindows.find(dw => dw.date === dateStr);
+      if (dateConfig && dateConfig.windows && dateConfig.windows.length > 0) {
+        windows = dateConfig.windows;
+      }
+    }
+    
+    // Fall back to daily windows if no date-specific windows
+    if (!windows) {
+      windows = event.dailyWindows || [{ startTime: '09:00', endTime: '17:00' }];
+    }
     
     // Get existing bookings for this date
     const existingBookings = await storage.getEventBookingsForDate(event.slug, dateStr);
